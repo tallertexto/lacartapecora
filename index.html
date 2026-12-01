@@ -17,7 +17,7 @@
   <!-- Tipografía secundaria editorial: Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,600;1,700&display=swap" rel="stylesheet">
 
   <!-- SDK de Supabase desde CDN -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -49,6 +49,14 @@
       --radius-large: 28px;
       --radius-medium: 18px;
       --radius-pill: 50px;
+
+      /* Paleta Colores de Lujo (exclusiva para sección Preview) */
+      --lux-forest: #13361C;
+      --lux-obsidian: #161616;
+      --lux-olive: #212717;
+      --lux-bronze: #826343;
+      --lux-gold: #CC9A48;
+      --lux-pearl: #DFDFDF;
     }
 
     * {
@@ -147,7 +155,7 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
       list-style: none;
       flex-wrap: wrap;
     }
@@ -155,13 +163,13 @@
     .nav-link {
       text-decoration: none;
       font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.05em;
       color: var(--text-dark);
-      padding: 12px 20px;
-      min-width: 130px;
+      padding: 12px 18px;
+      min-width: 118px;
       text-align: center;
       border-radius: var(--radius-pill);
       background: var(--bg);
@@ -170,6 +178,11 @@
       cursor: pointer;
       border: none;
       display: inline-block;
+    }
+
+    .nav-link.nav-preview-italic {
+      font-style: italic;
+      letter-spacing: 0.07em;
     }
 
     .nav-link:hover {
@@ -262,7 +275,6 @@
       max-width: 620px;
     }
 
-    /* Cinta horizontal de portadas */
     .sala-covers-strip {
       width: 100%;
       background: var(--bg);
@@ -328,7 +340,6 @@
       display: block;
     }
 
-    /* Visor inferior a ancho completo */
     .sala-reader-card {
       width: 100%;
       background: var(--bg);
@@ -462,6 +473,541 @@
       color: var(--text-muted);
       font-size: 0.92rem;
       padding: 32px 20px;
+    }
+
+    /* =====================================================================
+       SECCIÓN PREVIEW (PRIMERAS PÁGINAS — PALETA COLORES DE LUJO)
+       ===================================================================== */
+    .preview-wrapper {
+      margin: 44px 0 90px;
+      display: flex;
+      flex-direction: column;
+      gap: 44px;
+      width: 100%;
+    }
+
+    .preview-selector-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      background: var(--lux-obsidian);
+      color: var(--lux-pearl);
+      padding: 18px 28px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(204, 154, 72, 0.28);
+      box-shadow: var(--nm-flat);
+    }
+
+    .preview-selector-label {
+      font-family: 'Fraunces', Georgia, serif;
+      font-style: italic;
+      font-size: 1.05rem;
+      color: var(--lux-gold);
+      letter-spacing: 0.04em;
+      flex-shrink: 0;
+    }
+
+    .preview-tabs-list {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 10px;
+      overflow-x: auto;
+      max-width: 100%;
+      padding-bottom: 2px;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(204, 154, 72, 0.35) transparent;
+    }
+
+    .preview-tabs-list::-webkit-scrollbar {
+      height: 4px;
+    }
+
+    .preview-tabs-list::-webkit-scrollbar-thumb {
+      background-color: rgba(204, 154, 72, 0.35);
+      border-radius: 10px;
+    }
+
+    .preview-tab-btn {
+      flex: 0 0 auto;
+      white-space: nowrap;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(223, 223, 223, 0.25);
+      color: var(--lux-pearl);
+      padding: 8px 18px;
+      border-radius: var(--radius-pill);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .preview-tab-btn:hover {
+      border-color: var(--lux-gold);
+      color: var(--lux-gold);
+    }
+
+    .preview-tab-btn.active {
+      background: var(--lux-gold);
+      border-color: var(--lux-gold);
+      color: var(--lux-obsidian);
+      font-weight: 700;
+    }
+
+    /* Bloque 1: Hero de Lanzamiento en Verde Bosque (#13361C) */
+    .preview-hero-card {
+      background: linear-gradient(145deg, var(--lux-forest) 0%, var(--lux-olive) 100%);
+      color: var(--lux-pearl);
+      border-radius: var(--radius-large);
+      padding: 56px 52px;
+      display: grid;
+      grid-template-columns: 270px 1fr;
+      gap: 48px;
+      align-items: center;
+      box-shadow: 0 22px 48px rgba(19, 54, 28, 0.24);
+      border: 1px solid rgba(204, 154, 72, 0.25);
+    }
+
+    .preview-hero-cover {
+      width: 100%;
+      aspect-ratio: 2 / 3;
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--lux-obsidian);
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(204, 154, 72, 0.35);
+    }
+
+    .preview-hero-cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .preview-hero-copy {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+      gap: 16px;
+    }
+
+    .preview-kicker {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--lux-gold);
+      font-weight: 700;
+    }
+
+    .preview-kicker em {
+      font-style: italic;
+    }
+
+    .preview-hero-title {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: clamp(1.85rem, 3.2vw, 2.7rem);
+      font-weight: 500;
+      font-optical-sizing: none;
+      font-variation-settings: 'opsz' 60, 'wght' 500, 'SOFT' 60, 'WONK' 0;
+      color: #FFFFFF;
+      line-height: 1.15;
+    }
+
+    .preview-hero-author {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--lux-gold);
+      letter-spacing: 0.03em;
+    }
+
+    .preview-meta-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 10px;
+      margin: 4px 0 6px;
+    }
+
+    .preview-meta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      background: rgba(22, 22, 22, 0.5);
+      border: 1px solid rgba(204, 154, 72, 0.35);
+      font-size: 0.78rem;
+      color: var(--lux-pearl);
+      letter-spacing: 0.02em;
+    }
+
+    .preview-meta-pill strong {
+      color: var(--lux-gold);
+      font-weight: 700;
+    }
+
+    .preview-hero-sinopsis {
+      font-size: 0.96rem;
+      color: var(--lux-pearl);
+      line-height: 1.78;
+      max-width: 640px;
+      opacity: 0.92;
+      white-space: pre-line;
+    }
+
+    .preview-hero-actions {
+      margin-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn-lux-gold {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 28px;
+      border-radius: var(--radius-pill);
+      background: var(--lux-gold);
+      color: var(--lux-obsidian);
+      text-decoration: none;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+
+    .btn-lux-gold:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.07);
+    }
+
+    .btn-lux-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 26px;
+      border-radius: var(--radius-pill);
+      background: rgba(22, 22, 22, 0.55);
+      color: var(--lux-pearl);
+      text-decoration: none;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      border: 1px solid rgba(204, 154, 72, 0.5);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-lux-outline:hover {
+      border-color: var(--lux-gold);
+      color: var(--lux-gold);
+    }
+
+    /* Bloque 2: Visor Exclusivo de Primeras Páginas en Obsidiana (#161616) */
+    .preview-reader-panel {
+      background: var(--lux-obsidian);
+      color: var(--lux-pearl);
+      border-radius: var(--radius-large);
+      padding: 36px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      border: 1px solid rgba(130, 99, 67, 0.35);
+      box-shadow: 0 20px 42px rgba(22, 22, 22, 0.22);
+    }
+
+    .preview-reader-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid rgba(223, 223, 223, 0.12);
+    }
+
+    .preview-reader-heading {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      text-align: left;
+    }
+
+    .preview-reader-heading h3 {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 1.35rem;
+      font-weight: 500;
+      color: #FFFFFF;
+    }
+
+    .preview-reader-heading span {
+      font-size: 0.8rem;
+      color: var(--lux-gold);
+      letter-spacing: 0.04em;
+    }
+
+    .preview-reader-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .lux-ctrl-btn {
+      padding: 9px 16px;
+      border-radius: var(--radius-pill);
+      background: var(--lux-olive);
+      border: 1px solid rgba(204, 154, 72, 0.35);
+      color: var(--lux-pearl);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .lux-ctrl-btn:hover:not(:disabled) {
+      background: var(--lux-gold);
+      color: var(--lux-obsidian);
+      border-color: var(--lux-gold);
+    }
+
+    .lux-ctrl-btn:disabled {
+      opacity: 0.38;
+      cursor: not-allowed;
+    }
+
+    .lux-page-indicator {
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.06);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--lux-pearl);
+    }
+
+    .lux-page-indicator strong {
+      color: var(--lux-gold);
+    }
+
+    .preview-canvas-stage {
+      width: 100%;
+      min-height: 540px;
+      max-height: 80vh;
+      overflow: auto;
+      background: #1C1E19;
+      border-radius: var(--radius-medium);
+      padding: 28px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      border: 1px solid rgba(130, 99, 67, 0.25);
+    }
+
+    #preview-pdf-canvas {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      background: #ffffff;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+      border-radius: 4px;
+    }
+
+    .preview-status-msg {
+      margin: auto;
+      text-align: center;
+      color: var(--lux-pearl);
+      font-size: 0.92rem;
+      padding: 36px 20px;
+      opacity: 0.85;
+    }
+
+    /* Bloque 3: Doble Carrusel Automático (Fotografías + Otros libros del autor) */
+    .preview-media-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 32px;
+      width: 100%;
+    }
+
+    .preview-carousel-box {
+      position: relative;
+      background: var(--lux-olive);
+      color: var(--lux-pearl);
+      border-radius: var(--radius-large);
+      padding: 34px 34px 56px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      border: 1px solid rgba(204, 154, 72, 0.24);
+      box-shadow: 0 16px 34px rgba(33, 39, 23, 0.2);
+    }
+
+    .preview-carousel-box.bronze-tone {
+      background: linear-gradient(160deg, var(--lux-bronze) 0%, #5C452E 100%);
+    }
+
+    .preview-box-header {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      text-align: left;
+    }
+
+    .preview-box-header h4 {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 1.3rem;
+      font-weight: 500;
+      color: #FFFFFF;
+    }
+
+    .preview-auto-viewport {
+      width: 100%;
+      overflow: hidden;
+      border-radius: var(--radius-medium);
+    }
+
+    .preview-auto-track {
+      display: flex;
+      transition: transform 0.55s cubic-bezier(0.25, 1, 0.5, 1);
+      width: 100%;
+    }
+
+    .preview-photo-slide {
+      min-width: 100%;
+      height: 310px;
+      background: var(--lux-obsidian);
+      border-radius: var(--radius-medium);
+      overflow: hidden;
+    }
+
+    .preview-photo-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .preview-otherbook-slide {
+      min-width: 100%;
+      height: 310px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 12px;
+    }
+
+    .preview-otherbook-slide img {
+      height: 235px;
+      width: auto;
+      max-width: 170px;
+      object-fit: contain;
+      border-radius: 6px;
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.4);
+    }
+
+    .preview-otherbook-caption {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: #FFFFFF;
+      text-align: center;
+    }
+
+    .preview-dots-row {
+      position: absolute;
+      bottom: 22px;
+      left: 34px;
+      display: flex;
+      gap: 8px;
+    }
+
+    .lux-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: rgba(223, 223, 223, 0.3);
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .lux-dot.active {
+      width: 24px;
+      border-radius: 10px;
+      background: var(--lux-gold);
+    }
+
+    /* Bloque 4: Entrevista Breve con el Autor */
+    .preview-interview-card {
+      background: var(--lux-forest);
+      color: var(--lux-pearl);
+      border-radius: var(--radius-large);
+      padding: 54px 58px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+      border: 1px solid rgba(204, 154, 72, 0.28);
+      box-shadow: 0 20px 44px rgba(19, 54, 28, 0.22);
+    }
+
+    .preview-interview-header {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      text-align: left;
+      padding-bottom: 20px;
+      border-bottom: 1px solid rgba(204, 154, 72, 0.28);
+    }
+
+    .preview-interview-header h3 {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: clamp(1.5rem, 2.6vw, 2rem);
+      font-weight: 500;
+      color: #FFFFFF;
+    }
+
+    .preview-qa-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px 44px;
+      text-align: left;
+    }
+
+    .preview-qa-item {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 24px 26px;
+      border-radius: var(--radius-medium);
+      background: rgba(22, 22, 22, 0.42);
+      border-left: 3px solid var(--lux-gold);
+    }
+
+    .preview-q {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 1.08rem;
+      font-weight: 600;
+      color: var(--lux-gold);
+      line-height: 1.38;
+    }
+
+    .preview-a {
+      font-size: 0.92rem;
+      color: var(--lux-pearl);
+      line-height: 1.75;
     }
 
     /* =====================================================================
@@ -1465,8 +2011,15 @@
     }
 
     @media (max-width: 960px) {
+      .preview-hero-card,
+      .preview-media-grid,
+      .preview-qa-list,
       .studio-bento-grid {
         grid-template-columns: 1fr;
+      }
+      .preview-hero-cover {
+        max-width: 240px;
+        margin: 0 auto;
       }
       .studio-pillars-row {
         grid-template-columns: repeat(2, 1fr);
@@ -1499,6 +2052,15 @@
       }
       #view-talleres .taller-detail-panel {
         padding: 28px 24px;
+      }
+      .preview-selector-bar {
+        border-radius: var(--radius-large);
+        padding: 16px 20px;
+      }
+      .preview-hero-card,
+      .preview-reader-panel,
+      .preview-interview-card {
+        padding: 30px 22px;
       }
       .sala-covers-strip {
         padding: 18px 16px;
@@ -1571,6 +2133,7 @@
             <li><button class="nav-link" id="btn-obras" onclick="irASeccion('obras')">Obras</button></li>
             <li><button class="nav-link" id="btn-sala" onclick="irASeccion('sala')">Sala de lectura</button></li>
             <li><button class="nav-link" id="btn-autores" onclick="irASeccion('autores')">Autores</button></li>
+            <li><button class="nav-link nav-preview-italic" id="btn-preview" onclick="irASeccion('preview')">Preview</button></li>
             <li><button class="nav-link" id="btn-talleres" onclick="irASeccion('talleres')">Talleres</button></li>
             <li><button class="nav-link" id="btn-edicion" onclick="irASeccion('edicion')">Edición</button></li>
             <li><button class="nav-link" id="btn-contacto" onclick="abrirContacto()">Contacto</button></li>
@@ -1678,6 +2241,93 @@
       <section class="obras-section">
         <h2 class="section-title-center">Autores Registrados</h2>
         <div id="autores-grid-container" class="obras-grid"></div>
+      </section>
+    </main>
+
+    <!-- VISTA PREVIEW (PRIMERAS PÁGINAS — PALETA COLORES DE LUJO) -->
+    <main id="view-preview" class="page-view">
+      <section class="preview-wrapper">
+        
+        <div class="preview-selector-bar" id="preview-selector-bar">
+          <span class="preview-selector-label">Preview • Primeras páginas</span>
+          <div class="preview-tabs-list" id="preview-tabs-list"></div>
+        </div>
+
+        <!-- 1. Hero de lanzamiento -->
+        <article class="preview-hero-card">
+          <div class="preview-hero-cover">
+            <img id="preview-cover-img" src="" alt="Portada de lanzamiento" />
+          </div>
+          <div class="preview-hero-copy">
+            <span class="preview-kicker"><em>Preview</em> • Adelanto editorial</span>
+            <h2 class="preview-hero-title" id="preview-title">Cargando lanzamiento...</h2>
+            <p class="preview-hero-author" id="preview-author"></p>
+            <div class="preview-meta-pills" id="preview-meta-pills"></div>
+            <p class="preview-hero-sinopsis" id="preview-sinopsis"></p>
+            <div class="preview-hero-actions">
+              <a id="preview-buy-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn-lux-gold">Adquirir ejemplar</a>
+              <button class="btn-lux-outline" onclick="document.getElementById('preview-visor-anchor').scrollIntoView({ behavior: 'smooth' })">Leer primeras páginas ↓</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2. Visor exclusivo de primeras páginas (sin descarga) -->
+        <section class="preview-reader-panel" id="preview-visor-anchor">
+          <div class="preview-reader-bar">
+            <div class="preview-reader-heading">
+              <h3>Lectura de cortesía — Primeras páginas</h3>
+              <span>Lectura exclusiva en línea • Muestra promocional</span>
+            </div>
+
+            <div class="preview-reader-controls">
+              <button class="lux-ctrl-btn" id="prev-demo-btn" onclick="cambiarPaginaPreview(-1)" disabled>‹ Anterior</button>
+              <span class="lux-page-indicator">Página <strong id="preview-page-num">1</strong> de <strong id="preview-page-total">0</strong></span>
+              <button class="lux-ctrl-btn" id="next-demo-btn" onclick="cambiarPaginaPreview(1)" disabled>Siguiente ›</button>
+              <button class="lux-ctrl-btn" onclick="ajustarZoomPreview(-0.2)" title="Reducir">−</button>
+              <button class="lux-ctrl-btn" onclick="ajustarZoomPreview(0.2)" title="Ampliar">+</button>
+            </div>
+          </div>
+
+          <div class="preview-canvas-stage" id="preview-canvas-stage">
+            <p class="preview-status-msg" id="preview-status-msg">Preparando muestra de lectura...</p>
+            <canvas id="preview-pdf-canvas" style="display: none;"></canvas>
+          </div>
+        </section>
+
+        <!-- 3. Galería del autor + Otros libros en carrusel automático -->
+        <section class="preview-media-grid">
+          <div class="preview-carousel-box" id="preview-photos-box">
+            <div class="preview-box-header">
+              <span class="preview-kicker">Archivo visual</span>
+              <h4>Imágenes de la obra y el autor</h4>
+            </div>
+            <div class="preview-auto-viewport">
+              <div class="preview-auto-track" id="preview-photos-track"></div>
+            </div>
+            <div class="preview-dots-row" id="preview-photos-dots"></div>
+          </div>
+
+          <div class="preview-carousel-box bronze-tone" id="preview-books-box">
+            <div class="preview-box-header">
+              <span class="preview-kicker" style="color: #FFFFFF;">Bibliografía</span>
+              <h4>Otras obras del autor</h4>
+            </div>
+            <div class="preview-auto-viewport">
+              <div class="preview-auto-track" id="preview-books-track"></div>
+            </div>
+            <div class="preview-dots-row" id="preview-books-dots"></div>
+          </div>
+        </section>
+
+        <!-- 4. Entrevista breve con el autor -->
+        <section class="preview-interview-card" id="preview-interview-section">
+          <div class="preview-interview-header">
+            <span class="preview-kicker">Conversación breve</span>
+            <h3 id="preview-interview-title">Diálogo sobre el proceso de escritura</h3>
+          </div>
+          <div class="preview-qa-list" id="preview-qa-list"></div>
+        </section>
+
       </section>
     </main>
 
@@ -1866,7 +2516,7 @@
     let talleresData = [];
     let edicionData = [];
 
-    /* Variables de estado para la Sala de Lectura */
+    /* Variables de estado para Sala de Lectura */
     let salaLibrosLegibles = [];
     let salaLibroActual = null;
     let pdfDocInstance = null;
@@ -1875,6 +2525,20 @@
     let pdfUserScale = 1.0;
     let pdfIsRendering = false;
     let pdfPagePending = null;
+
+    /* Variables de estado para Sección Preview (Primeras Páginas) */
+    let previewItems = [];
+    let previewActiveIdx = 0;
+    let previewPdfDoc = null;
+    let previewCurrentPage = 1;
+    let previewTotalPages = 0;
+    let previewUserScale = 1.0;
+    let previewIsRendering = false;
+    let previewPagePending = null;
+    let previewPhotoIdx = 0;
+    let previewBookIdx = 0;
+    let previewPhotoTimer = null;
+    let previewBookTimer = null;
 
     function irAInicio() {
       document.querySelectorAll('.page-view').forEach(view => view.classList.remove('active-view'));
@@ -1899,6 +2563,11 @@
         document.getElementById('view-autores').classList.add('active-view');
         document.getElementById('btn-autores').classList.add('active');
         renderGridAutores(autoresData);
+      } else if (seccion === 'preview') {
+        document.getElementById('view-preview').classList.add('active-view');
+        document.getElementById('btn-preview').classList.add('active');
+        renderPreviewTabs();
+        seleccionarPreviewItem(previewActiveIdx);
       } else if (seccion === 'talleres') {
         document.getElementById('view-talleres').classList.add('active-view');
         document.getElementById('btn-talleres').classList.add('active');
@@ -2009,7 +2678,7 @@
     }
 
     function obtenerUrlFotoAutor(autor) {
-      const fallbackSVG = `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="150" height="150" viewBox="0 0 150 150"><rect width="100%" height="100%" fill="%23d8d3cd"/></svg>`;
+      const fallbackSVG = `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/200/svg" width="150" height="150" viewBox="0 0 150 150"><rect width="100%" height="100%" fill="%23d8d3cd"/></svg>`;
       let rawFoto = (autor.foto_url || autor.imagen || autor.foto || '').trim();
       if (rawFoto) {
         if (rawFoto.startsWith('http://') || rawFoto.startsWith('https://')) return rawFoto;
@@ -2027,6 +2696,411 @@
         return `${SUPABASE_URL}/storage/v1/object/public/EDICION/${encodeURIComponent(cleanFile)}`;
       }
       return svgFallback;
+    }
+
+    function obtenerUrlArchivoPreview(nombreArchivo, fallback = '') {
+      let raw = (nombreArchivo || '').trim();
+      if (!raw) return fallback;
+      if (raw.startsWith('http://') || raw.startsWith('https://')) return raw;
+      const cleanPath = decodeURIComponent(raw).replace(/^\//, '').split('/').map(seg => encodeURIComponent(seg)).join('/');
+      return `${SUPABASE_URL}/storage/v1/object/public/PRIMERAS_PAGINAS/${cleanPath}`;
+    }
+
+    /* =====================================================================
+       LÓGICA DE SECCIÓN PREVIEW (PRIMERAS PÁGINAS)
+       ===================================================================== */
+    function renderPreviewTabs() {
+      const tabsWrap = document.getElementById('preview-tabs-list');
+      if (!tabsWrap) return;
+      tabsWrap.innerHTML = '';
+
+      previewItems.forEach((item, idx) => {
+        const btn = document.createElement('button');
+        btn.className = `preview-tab-btn ${idx === previewActiveIdx ? 'active' : ''}`;
+        btn.textContent = item.autor || `Autor ${idx + 1}`;
+        btn.title = item.titulo ? `${item.autor} — ${item.titulo}` : (item.autor || '');
+        btn.onclick = () => {
+          seleccionarPreviewItem(idx);
+          btn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+        };
+        tabsWrap.appendChild(btn);
+      });
+    }
+
+    function renderizarSinopsisYDatosPreview(textoRaw) {
+      const pillsWrap = document.getElementById('preview-meta-pills');
+      const sinopsisEl = document.getElementById('preview-sinopsis');
+      if (!pillsWrap || !sinopsisEl) return;
+
+      pillsWrap.innerHTML = '';
+      const lineas = textoRaw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      const cuerpo = [];
+
+      lineas.forEach(linea => {
+        const matchMeta = linea.match(/^(ISBN|Editorial|Publicado|Idioma|Páginas|Formato|Edición)\s*:?\s*(.+)$/i);
+        if (matchMeta && linea.length < 85) {
+          const pill = document.createElement('span');
+          pill.className = 'preview-meta-pill';
+          pill.innerHTML = `<strong>${matchMeta[1]}:</strong> ${matchMeta[2].trim()}`;
+          pillsWrap.appendChild(pill);
+        } else {
+          cuerpo.push(linea);
+        }
+      });
+
+      pillsWrap.style.display = pillsWrap.children.length > 0 ? 'flex' : 'none';
+      sinopsisEl.textContent = cuerpo.join('\n\n');
+    }
+
+    function seleccionarPreviewItem(idx) {
+      if (!previewItems || previewItems.length === 0) return;
+      previewActiveIdx = (idx + previewItems.length) % previewItems.length;
+
+      document.querySelectorAll('.preview-tab-btn').forEach((btn, i) => {
+        btn.classList.toggle('active', i === previewActiveIdx);
+      });
+
+      const item = previewItems[previewActiveIdx];
+      const fallbackCover = `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/200/svg" width="270" height="405" viewBox="0 0 270 405"><rect width="100%" height="100%" fill="%23212717"/><text x="50%" y="50%" fill="%23CC9A48" font-family="Georgia,serif" font-size="16" text-anchor="middle">Primeras Páginas</text></svg>`;
+
+      document.getElementById('preview-title').textContent = item.titulo || 'Próximo lanzamiento';
+      document.getElementById('preview-author').textContent = item.autor || '';
+      renderizarSinopsisYDatosPreview(item.sinopsis || '');
+
+      const coverImg = document.getElementById('preview-cover-img');
+      coverImg.src = obtenerUrlArchivoPreview(item.portada_url, fallbackCover);
+      coverImg.onerror = function() {
+        this.onerror = null;
+        this.src = fallbackCover;
+      };
+
+      const buyBtn = document.getElementById('preview-buy-btn');
+      if (item.enlace_compra && item.enlace_compra.trim() !== '') {
+        buyBtn.href = item.enlace_compra.trim();
+        buyBtn.onclick = null;
+      } else {
+        buyBtn.href = '#';
+        buyBtn.onclick = (e) => {
+          e.preventDefault();
+          abrirContacto();
+        };
+      }
+
+      /* 1. Cargar PDF de primeras páginas */
+      cargarPdfPreview(obtenerUrlArchivoPreview(item.pdf_muestra_url, ''));
+
+      /* 2. Cargar galería fotográfica automática */
+      const fotosRaw = (item.fotos_galeria || '').split(',').map(s => s.trim()).filter(Boolean);
+      renderPreviewFotos(fotosRaw);
+
+      /* 3. Cargar otros libros del autor (cruce automático con librosData + extras) */
+      const librosDelAutor = (librosData || []).filter(l =>
+        (l.autor || '').toLowerCase().trim() === (item.autor || '').toLowerCase().trim() &&
+        (l.titulo || '').toLowerCase().trim() !== (item.titulo || '').toLowerCase().trim()
+      ).map(l => ({
+        titulo: l.titulo || '',
+        portada: obtenerUrlPortada(l)
+      }));
+
+      const extrasRaw = (item.otros_libros || '').split(',').map(s => s.trim()).filter(Boolean);
+      extrasRaw.forEach(archivo => {
+        librosDelAutor.push({
+          titulo: '',
+          portada: obtenerUrlArchivoPreview(archivo, '')
+        });
+      });
+      renderPreviewOtrosLibros(librosDelAutor);
+
+      /* 4. Formatear entrevista breve */
+      renderPreviewEntrevista(item.autor || '', item.entrevista || '');
+    }
+
+    async function cargarPdfPreview(urlPdf) {
+      const canvas = document.getElementById('preview-pdf-canvas');
+      const statusMsg = document.getElementById('preview-status-msg');
+      canvas.style.display = 'none';
+      statusMsg.style.display = 'block';
+
+      previewCurrentPage = 1;
+      previewUserScale = 1.0;
+      document.getElementById('preview-page-num').textContent = '1';
+      document.getElementById('preview-page-total').textContent = '…';
+      document.getElementById('prev-demo-btn').disabled = true;
+      document.getElementById('next-demo-btn').disabled = true;
+
+      if (!urlPdf) {
+        statusMsg.textContent = 'Sube el archivo PDF recortado a la columna pdf_muestra_url en Supabase para activar aquí la lectura de cortesía.';
+        document.getElementById('preview-page-total').textContent = '0';
+        return;
+      }
+
+      statusMsg.textContent = 'Cargando primeras páginas...';
+
+      try {
+        const loadingTask = pdfjsLib.getDocument(urlPdf);
+        previewPdfDoc = await loadingTask.promise;
+        previewTotalPages = previewPdfDoc.numPages;
+        document.getElementById('preview-page-total').textContent = previewTotalPages;
+
+        statusMsg.style.display = 'none';
+        canvas.style.display = 'block';
+        renderizarPaginaPreview(1);
+      } catch (err) {
+        console.error('Error cargando PDF de preview:', err);
+        statusMsg.textContent = 'No se pudo cargar la muestra en este momento. Verifica el nombre del archivo en el bucket PRIMERAS_PAGINAS.';
+      }
+    }
+
+    async function renderizarPaginaPreview(numPagina) {
+      if (!previewPdfDoc) return;
+      if (previewIsRendering) {
+        previewPagePending = numPagina;
+        return;
+      }
+      previewIsRendering = true;
+
+      try {
+        const page = await previewPdfDoc.getPage(numPagina);
+        const stage = document.getElementById('preview-canvas-stage');
+        const canvas = document.getElementById('preview-pdf-canvas');
+        const ctx = canvas.getContext('2d');
+
+        const baseViewport = page.getViewport({ scale: 1 });
+        const availableWidth = Math.max(280, stage.clientWidth - 40);
+        const fitScale = Math.min(1.4, availableWidth / baseViewport.width);
+        const finalScale = fitScale * previewUserScale;
+        const outputScale = window.devicePixelRatio || 1;
+
+        const viewport = page.getViewport({ scale: finalScale });
+        canvas.width = Math.floor(viewport.width * outputScale);
+        canvas.height = Math.floor(viewport.height * outputScale);
+        canvas.style.width = `${Math.floor(viewport.width)}px`;
+        canvas.style.height = `${Math.floor(viewport.height)}px`;
+
+        await page.render({
+          canvasContext: ctx,
+          transform: outputScale !== 1 ? [outputScale, 0, 0, outputScale, 0, 0] : null,
+          viewport: viewport
+        }).promise;
+
+        stage.scrollTop = 0;
+        previewCurrentPage = numPagina;
+        document.getElementById('preview-page-num').textContent = previewCurrentPage;
+        document.getElementById('prev-demo-btn').disabled = previewCurrentPage <= 1;
+        document.getElementById('next-demo-btn').disabled = previewCurrentPage >= previewTotalPages;
+      } finally {
+        previewIsRendering = false;
+        if (previewPagePending !== null) {
+          const next = previewPagePending;
+          previewPagePending = null;
+          renderizarPaginaPreview(next);
+        }
+      }
+    }
+
+    function cambiarPaginaPreview(delta) {
+      if (!previewPdfDoc) return;
+      const destino = previewCurrentPage + delta;
+      if (destino >= 1 && destino <= previewTotalPages) {
+        renderizarPaginaPreview(destino);
+      }
+    }
+
+    function ajustarZoomPreview(delta) {
+      if (!previewPdfDoc) return;
+      previewUserScale = Math.min(1.75, Math.max(0.75, +(previewUserScale + delta).toFixed(2)));
+      renderizarPaginaPreview(previewCurrentPage);
+    }
+
+    function renderPreviewFotos(listaArchivos) {
+      const track = document.getElementById('preview-photos-track');
+      const dots = document.getElementById('preview-photos-dots');
+      track.innerHTML = '';
+      dots.innerHTML = '';
+      if (previewPhotoTimer) clearInterval(previewPhotoTimer);
+      previewPhotoIdx = 0;
+
+      const fallbackSVG = `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/200/svg" width="540" height="310" viewBox="0 0 540 310"><rect width="100%" height="100%" fill="%23161616"/><text x="50%" y="50%" fill="%23CC9A48" font-family="sans-serif" font-size="14" text-anchor="middle">Galería fotográfica del autor</text></svg>`;
+      const items = listaArchivos.length > 0 ? listaArchivos.map(a => obtenerUrlArchivoPreview(a, fallbackSVG)) : [fallbackSVG];
+
+      items.forEach((src, i) => {
+        const slide = document.createElement('div');
+        slide.className = 'preview-photo-slide';
+        const img = document.createElement('img');
+        img.src = src;
+        img.alt = `Fotografía ${i + 1}`;
+        img.loading = 'lazy';
+        img.onerror = function() {
+          this.onerror = null;
+          this.src = fallbackSVG;
+        };
+        slide.appendChild(img);
+        track.appendChild(slide);
+
+        if (items.length > 1) {
+          const dot = document.createElement('div');
+          dot.className = `lux-dot ${i === 0 ? 'active' : ''}`;
+          dot.onclick = () => moverCarruselPreview('photos', i, items.length);
+          dots.appendChild(dot);
+        }
+      });
+
+      if (items.length > 1) {
+        previewPhotoTimer = setInterval(() => moverCarruselPreview('photos', previewPhotoIdx + 1, items.length), 4500);
+      }
+    }
+
+    function renderPreviewOtrosLibros(listaLibros) {
+      const track = document.getElementById('preview-books-track');
+      const dots = document.getElementById('preview-books-dots');
+      track.innerHTML = '';
+      dots.innerHTML = '';
+      if (previewBookTimer) clearInterval(previewBookTimer);
+      previewBookIdx = 0;
+
+      const fallbackSVG = `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/200/svg" width="170" height="235" viewBox="0 0 170 235"><rect width="100%" height="100%" fill="%2313361C"/><text x="50%" y="50%" fill="%23CC9A48" font-family="serif" font-size="13" text-anchor="middle">Obra previa</text></svg>`;
+      const items = listaLibros.length > 0 ? listaLibros : [{ titulo: 'Próximas obras del autor', portada: fallbackSVG }];
+
+      items.forEach((libro, i) => {
+        const slide = document.createElement('div');
+        slide.className = 'preview-otherbook-slide';
+        const img = document.createElement('img');
+        img.src = libro.portada || fallbackSVG;
+        img.alt = libro.titulo || 'Obra del autor';
+        img.loading = 'lazy';
+        img.onerror = function() {
+          this.onerror = null;
+          this.src = fallbackSVG;
+        };
+        slide.appendChild(img);
+
+        if (libro.titulo) {
+          const cap = document.createElement('span');
+          cap.className = 'preview-otherbook-caption';
+          cap.textContent = libro.titulo;
+          slide.appendChild(cap);
+        }
+        track.appendChild(slide);
+
+        if (items.length > 1) {
+          const dot = document.createElement('div');
+          dot.className = `lux-dot ${i === 0 ? 'active' : ''}`;
+          dot.onclick = () => moverCarruselPreview('books', i, items.length);
+          dots.appendChild(dot);
+        }
+      });
+
+      if (items.length > 1) {
+        previewBookTimer = setInterval(() => moverCarruselPreview('books', previewBookIdx + 1, items.length), 4800);
+      }
+    }
+
+    function moverCarruselPreview(tipo, nuevoIdx, total) {
+      if (total <= 1) return;
+      if (tipo === 'photos') {
+        previewPhotoIdx = (nuevoIdx + total) % total;
+        document.getElementById('preview-photos-track').style.transform = `translateX(-${previewPhotoIdx * 100}%)`;
+        document.querySelectorAll('#preview-photos-dots .lux-dot').forEach((d, idx) => d.classList.toggle('active', idx === previewPhotoIdx));
+      } else {
+        previewBookIdx = (nuevoIdx + total) % total;
+        document.getElementById('preview-books-track').style.transform = `translateX(-${previewBookIdx * 100}%)`;
+        document.querySelectorAll('#preview-books-dots .lux-dot').forEach((d, idx) => d.classList.toggle('active', idx === previewBookIdx));
+      }
+    }
+
+    function renderPreviewEntrevista(autor, textoEntrevista) {
+      const wrap = document.getElementById('preview-qa-list');
+      const heading = document.getElementById('preview-interview-title');
+      heading.textContent = autor ? `Conversación con ${autor}` : 'Diálogo sobre el proceso de escritura';
+      wrap.innerHTML = '';
+
+      if (!textoEntrevista || !textoEntrevista.trim()) {
+        wrap.innerHTML = '<p style="color: var(--lux-pearl); opacity: 0.8;">Entrevista en preparación.</p>';
+        return;
+      }
+
+      const lineas = textoEntrevista.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      const pares = [];
+      let actual = null;
+
+      lineas.forEach(linea => {
+        if (/^P\s*:/i.test(linea) || (linea.startsWith('¿') && linea.endsWith('?'))) {
+          if (actual) pares.push(actual);
+          actual = { p: linea.replace(/^P\s*:\s*/i, ''), r: '' };
+        } else if (/^R\s*:/i.test(linea)) {
+          const resp = linea.replace(/^R\s*:\s*/i, '');
+          if (actual) {
+            actual.r = actual.r ? `${actual.r} ${resp}` : resp;
+          } else {
+            pares.push({ p: '', r: resp });
+          }
+        } else if (actual) {
+          actual.r = actual.r ? `${actual.r} ${linea}` : linea;
+        }
+      });
+      if (actual) pares.push(actual);
+
+      pares.forEach(par => {
+        const card = document.createElement('div');
+        card.className = 'preview-qa-item';
+        if (par.p) {
+          const qEl = document.createElement('p');
+          qEl.className = 'preview-q';
+          qEl.textContent = par.p;
+          card.appendChild(qEl);
+        }
+        if (par.r) {
+          const aEl = document.createElement('p');
+          aEl.className = 'preview-a';
+          aEl.textContent = par.r;
+          card.appendChild(aEl);
+        }
+        wrap.appendChild(card);
+      });
+    }
+
+    async function loadPreviewItems() {
+      const fallbackDemo = [
+        {
+          id: 'demo-1',
+          titulo: 'El Reino (Adelanto de edición)',
+          autor: 'Augusto Aníbal Toledo',
+          sinopsis: 'Una exploración poética reunida entre 2008 y 2026 donde la memoria, el territorio y la palabra indagada dialogan en un solo cuerpo.',
+          portada_url: '',
+          pdf_muestra_url: '',
+          enlace_compra: '',
+          fotos_galeria: '',
+          otros_libros: '',
+          entrevista: 'P: ¿Cómo nace este libro?\nR: Surge de una decantación de textos escritos a lo largo de dieciocho años, buscando aquello que permanece intacto cuando se retira el artificio.\n\nP: ¿Qué encontrará el lector en estas primeras páginas?\nR: El umbral de un territorio verbal que exige lectura pausada y atención al ritmo interno de cada verso.'
+        }
+      ];
+
+      if (!supabaseClient) {
+        previewItems = fallbackDemo;
+        return;
+      }
+
+      try {
+        const { data, error } = await supabaseClient
+          .from('primeras_paginas')
+          .select('*')
+          .eq('activo', true)
+          .order('id', { ascending: false });
+
+        if (!error && data && data.length > 0) {
+          previewItems = data;
+        } else {
+          previewItems = fallbackDemo;
+        }
+      } catch (err) {
+        console.error('Error cargando Preview:', err.message);
+        previewItems = fallbackDemo;
+      }
+
+      if (document.getElementById('view-preview').classList.contains('active-view')) {
+        renderPreviewTabs();
+        seleccionarPreviewItem(0);
+      }
     }
 
     /* =====================================================================
@@ -2396,7 +3470,7 @@
         gridContainer.innerHTML = '<p style="color: var(--text-muted); text-align: center; grid-column: 1/-1;">No hay autores.</p>';
         return;
       }
-      const fallbackSVG = `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="150" height="150" viewBox="0 0 150 150"><rect width="100%" height="100%" fill="%23d8d3cd"/></svg>`;
+      const fallbackSVG = `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/200/svg" width="150" height="150" viewBox="0 0 150 150"><rect width="100%" height="100%" fill="%23d8d3cd"/></svg>`;
 
       autores.forEach((autorItem, idx) => {
         const idAutor = autorItem.id || `autor-${idx}`;
@@ -2440,8 +3514,8 @@
       const dotsWrap = document.getElementById('studio-slider-dots');
       const altBlocksWrap = document.getElementById('studio-alt-blocks');
 
-      const fallbackSlideSVG = `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="320" height="310" viewBox="0 0 320 310"><rect width="100%" height="100%" rx="18" fill="%23d8d3cd"/></svg>`;
-      const fallbackBlockSVG = `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="500" height="360" viewBox="0 0 500 360"><rect width="100%" height="100%" fill="%233B3028"/></svg>`;
+      const fallbackSlideSVG = `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/200/svg" width="320" height="310" viewBox="0 0 320 310"><rect width="100%" height="100%" rx="18" fill="%23d8d3cd"/></svg>`;
+      const fallbackBlockSVG = `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/200/svg" width="500" height="360" viewBox="0 0 500 360"><rect width="100%" height="100%" fill="%233B3028"/></svg>`;
 
       let slides = (filas || []).filter(f => (f.tipo || '').toLowerCase() === 'slide');
       let bloques = (filas || []).filter(f => (f.tipo || '').toLowerCase() === 'bloque');
@@ -2820,6 +3894,9 @@
         if (document.getElementById('view-sala').classList.contains('active-view')) {
           inicializarSalaDeLectura();
         }
+        if (document.getElementById('view-preview').classList.contains('active-view') && previewItems.length > 0) {
+          seleccionarPreviewItem(previewActiveIdx);
+        }
       } catch (err) {
         console.error('Error cargando libros:', err.message);
       }
@@ -2870,6 +3947,7 @@
 
     loadBooks();
     loadAuthors();
+    loadPreviewItems();
     loadTalleres();
     loadEdicion();
     registrarVisita();
@@ -2879,6 +3957,10 @@
       if (document.getElementById('view-sala').classList.contains('active-view') && document.activeElement.tagName !== 'INPUT') {
         if (e.key === 'ArrowRight') cambiarPaginaPDF(1);
         if (e.key === 'ArrowLeft') cambiarPaginaPDF(-1);
+      }
+      if (document.getElementById('view-preview').classList.contains('active-view') && document.activeElement.tagName !== 'INPUT') {
+        if (e.key === 'ArrowRight') cambiarPaginaPreview(1);
+        if (e.key === 'ArrowLeft') cambiarPaginaPreview(-1);
       }
     });
 
@@ -2900,7 +3982,7 @@
 
     function cargarSeccionDesdeURL() {
       const hash = window.location.hash.replace('#', '');
-      const seccionesValidas = ['obras', 'sala', 'autores', 'talleres', 'edicion'];
+      const seccionesValidas = ['obras', 'sala', 'autores', 'preview', 'talleres', 'edicion'];
       if (seccionesValidas.includes(hash)) {
         irASeccionOriginal(hash);
       } else {
