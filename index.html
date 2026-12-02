@@ -17,7 +17,7 @@
   <!-- Tipografía secundaria editorial: Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,600;1,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400%3B0,500%3B0,600%3B0,700%3B1,600%3B1,700&amp;display=swap" rel="stylesheet" />
 
   <!-- SDK de Supabase desde CDN -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -151,6 +151,14 @@
       width: 100%;
     }
 
+body.is-home .main-nav {
+      display: none;
+    }
+
+    body.is-home header {
+      padding-bottom: 8px;
+    }
+
     .nav-list {
       display: flex;
       justify-content: center;
@@ -204,40 +212,386 @@
       display: block;
     }
 
-    /* VISIÓN Y MISIÓN */
-    .about-section {
-      margin: 40px 0 50px;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 30px;
+    /* =====================================================================
+       PORTADA MAGAZINE (VISTA INICIO DINÁMICA)
+       ===================================================================== */
+    .mag-wrapper {
+      margin: 36px 0 80px;
+      display: flex;
+      flex-direction: column;
+      gap: 48px;
+      width: 100%;
     }
 
-    .about-card {
-      background: var(--bg);
-      box-shadow: var(--nm-flat);
-      padding: 32px 34px;
-      border-radius: var(--radius-large);
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    .mag-section-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 1px solid rgba(43, 35, 29, 0.18);
+      padding-bottom: 10px;
+      margin-bottom: 24px;
     }
 
-    .about-card:hover {
-      transform: translateY(-2px);
-      box-shadow: var(--nm-flat-hover);
-    }
-
-    .about-card h2 {
-      font-size: 0.82rem;
+    .mag-kicker {
+      font-size: 0.74rem;
       text-transform: uppercase;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.16em;
       color: var(--brand-accent);
-      margin-bottom: 10px;
       font-weight: 700;
     }
 
-    .about-card p {
-      font-size: 0.92rem;
+    .mag-link-more {
+      background: none;
+      border: none;
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
       color: var(--text-dark);
+      cursor: pointer;
+      transition: color 0.2s ease;
+    }
+
+    .mag-link-more:hover {
+      color: var(--brand-accent);
+    }
+
+    /* Franja 1: Portada principal (Preview) + Columna lateral (Últimos ingresos) */
+    .mag-lead-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 40px;
+      align-items: start;
+      padding-bottom: 44px;
+      border-bottom: 1px solid rgba(43, 35, 29, 0.14);
+    }
+
+    .mag-feature-box {
+      background: var(--bg);
+      box-shadow: var(--nm-flat);
+      border-radius: var(--radius-large);
+      padding: 36px;
+      display: grid;
+      grid-template-columns: 195px 1fr;
+      gap: 30px;
+      align-items: center;
+    }
+
+    .mag-feature-cover {
+      width: 100%;
+      aspect-ratio: 2 / 3;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 12px 26px rgba(43, 35, 29, 0.2);
+    }
+
+    .mag-feature-cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .mag-feature-copy {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
       text-align: left;
+      gap: 10px;
+    }
+
+    .mag-feature-title {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: clamp(1.45rem, 2.3vw, 1.95rem);
+      font-weight: 600;
+      line-height: 1.18;
+      color: var(--text-dark);
+    }
+
+    .mag-feature-author {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--brand-accent);
+    }
+
+    .mag-feature-excerpt {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+      margin: 4px 0 8px;
+    }
+
+    .mag-feature-dots {
+      display: flex;
+      gap: 7px;
+      margin-top: 6px;
+    }
+
+    .mag-feature-dots .dot {
+      width: 8px;
+      height: 8px;
+    }
+
+    .mag-feature-dots .dot.active {
+      width: 20px;
+    }
+
+    /* Columna lateral: Novedades del archivo */
+    .mag-sidebar-viewport {
+      overflow: hidden;
+      height: 365px;
+      position: relative;
+    }
+
+    .mag-sidebar-track {
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.65s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+
+    .mag-sidebar-group {
+      height: 365px;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .mag-list-item {
+      padding: 16px 0;
+      border-bottom: 1px solid rgba(43, 35, 29, 0.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      text-align: left;
+    }
+
+    .mag-list-item:first-child {
+      padding-top: 0;
+    }
+
+    .mag-list-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .mag-list-title {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 1.08rem;
+      font-weight: 600;
+      color: var(--text-dark);
+      line-height: 1.3;
+    }
+
+    .mag-list-meta {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .mag-inline-action {
+      background: none;
+      border: 1px solid rgba(140, 56, 16, 0.35);
+      border-radius: var(--radius-pill);
+      padding: 6px 14px;
+      font-family: inherit;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--brand-accent);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    .mag-inline-action:hover {
+      background: var(--brand-accent);
+      color: var(--bg);
+    }
+
+    /* Franja 2: Cuadrícula de 4 portadas del archivo */
+    .mag-books-viewport {
+      overflow: hidden;
+      width: 100%;
+    }
+
+    .mag-books-track {
+      display: flex;
+      transition: transform 0.7s cubic-bezier(0.25, 1, 0.5, 1);
+      width: 100%;
+    }
+
+    .mag-books-page {
+      min-width: 100%;
+      width: 100%;
+      flex-shrink: 0;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    @media (max-width: 900px) {
+      .mag-books-page {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .mag-book-card {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+      gap: 10px;
+      cursor: pointer;
+      transition: transform 0.25s ease;
+    }
+
+    .mag-book-card:hover {
+      transform: translateY(-3px);
+    }
+
+    .mag-book-thumb {
+      width: 100%;
+      aspect-ratio: 2 / 3;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #EAE4DC;
+      box-shadow: 0 8px 20px rgba(43, 35, 29, 0.12);
+    }
+
+    .mag-book-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .mag-book-card h4 {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text-dark);
+      line-height: 1.28;
+    }
+
+    .mag-book-card span {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* Franja 3: Bloque doble (Autores + Taller activo) */
+    .mag-split-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 44px;
+      padding-top: 12px;
+    }
+
+    .mag-authors-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .mag-author-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      text-align: left;
+      padding-bottom: 18px;
+      border-bottom: 1px solid rgba(43, 35, 29, 0.1);
+    }
+
+    .mag-author-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .mag-author-pic {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      object-fit: cover;
+      flex-shrink: 0;
+      box-shadow: var(--nm-pill);
+    }
+
+    .mag-author-text h4 {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 1.08rem;
+      font-weight: 600;
+      color: var(--text-dark);
+    }
+
+    .mag-author-text p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+      margin-top: 4px;
+    }
+
+    .mag-taller-card {
+      background: var(--bg);
+      box-shadow: var(--nm-flat);
+      border-radius: var(--radius-large);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+    }
+
+    .mag-taller-img {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .mag-taller-body {
+      padding: 24px 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .mag-taller-body h4 {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--text-dark);
+      line-height: 1.3;
+    }
+
+    .mag-taller-body p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* Franja 4: Colofón editorial (Visión, Misión y Estudio) */
+    .mag-manifesto-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+      padding-top: 32px;
+      border-top: 1px solid rgba(43, 35, 29, 0.16);
+      text-align: left;
+    }
+
+    .mag-manifesto-col h3 {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--brand-accent);
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+
+    .mag-manifesto-col p {
+      font-size: 0.88rem;
+      color: var(--text-dark);
       line-height: 1.65;
     }
 
@@ -1628,39 +1982,6 @@
       margin-bottom: 20px;
     }
 
-    .slider-container {
-      position: relative;
-      width: 100%;
-      background: var(--bg);
-      box-shadow: var(--nm-flat);
-      border-radius: var(--radius-large);
-      padding: 36px 32px;
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-      overflow: hidden;
-    }
-
-    .slider-track-wrapper {
-      width: 100%;
-      overflow: hidden;
-    }
-
-    .slider-track {
-      display: flex;
-      transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
-      width: 100%;
-    }
-
-    .slide-item {
-      min-width: 100%;
-      box-sizing: border-box;
-      display: flex;
-      flex-direction: row;
-      align-items: flex-start;
-      gap: 28px;
-    }
-
     .obras-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
@@ -1820,44 +2141,6 @@
       justify-content: center;
     }
 
-    .slider-controls {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-top: 10px;
-      padding-top: 16px;
-      border-top: 1px solid rgba(0,0,0,0.06);
-      width: 100%;
-    }
-
-    .slider-btn {
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      background: var(--bg);
-      box-shadow: var(--nm-pill);
-      border: none;
-      color: var(--text-dark);
-      font-weight: 700;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: all 0.2s ease;
-      font-size: 1.2rem;
-    }
-
-    .slider-btn:hover {
-      box-shadow: var(--nm-pill-hover);
-      color: var(--brand-accent);
-    }
-
-    .slider-dots {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-    }
-
     .dot {
       width: 10px;
       height: 10px;
@@ -2011,11 +2294,17 @@
     }
 
     @media (max-width: 960px) {
+      .mag-lead-grid,
+      .mag-split-grid,
+      .mag-manifesto-strip,
       .preview-hero-card,
       .preview-media-grid,
       .preview-qa-list,
       .studio-bento-grid {
         grid-template-columns: 1fr;
+      }
+      .mag-books-row {
+        grid-template-columns: repeat(2, 1fr);
       }
       .preview-hero-cover {
         max-width: 240px;
@@ -2034,7 +2323,6 @@
         letter-spacing: 0.1em;
         margin-right: -0.1em;
       }
-      .about-section,
       #view-talleres .talleres-columns-grid {
         grid-template-columns: 1fr;
         gap: 32px;
@@ -2093,7 +2381,6 @@
       .studio-pillars-row {
         grid-template-columns: 1fr;
       }
-      .slide-item,
       .edicion-case-card {
         flex-direction: column;
         align-items: center;
@@ -2110,6 +2397,21 @@
       .nav-link {
         flex: 1 1 42%;
         min-width: unset;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .mag-feature-box {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      .mag-feature-cover {
+        max-width: 170px;
+        margin: 0 auto;
+      }
+      .mag-feature-copy {
+        align-items: center;
+        text-align: center;
       }
     }
   </style>
@@ -2142,38 +2444,101 @@
       </div>
     </header>
 
+    <!-- VISTA INICIO: PORTADA MAGAZINE DINÁMICA -->
     <main id="view-home" class="page-view active-view">
-      <section class="about-section">
-        <article class="about-card">
-          <h2>Visión</h2>
-          <p>
-            Consolidarnos como la plataforma digital de referencia regional para la preservación, circulación y lectura de libre acceso de obras locales, rescatando la memoria colectiva y sirviendo como vitrina activa para la proyección de los creadores de nuestra tierra.
-          </p>
-        </article>
+      <div class="mag-wrapper">
 
-        <article class="about-card">
-          <h2>Misión</h2>
-          <p>
-            Democratizar la lectura mediante el acceso libre y gratuito a obras en PDF y la difusión de talleres virtuales. Funcionalmente, acortamos distancias entre creadores y lectores, salvaguardando la memoria escrita y potenciando la cultura regional.
-          </p>
-        </article>
-      </section>
+        <!-- FRANJA 1: Adelanto destacado (Preview) + Últimos ingresos -->
+        <section class="mag-lead-grid">
+          <div>
+            <div class="mag-section-bar">
+              <span class="mag-kicker"><em>Preview</em> • Adelanto en portada</span>
+              <button class="mag-link-more" onclick="irASeccion('preview')">Ir a Preview →</button>
+            </div>
+           <article class="mag-feature-box" id="mag-feature-box">
+              <div class="mag-feature-cover">
+                <img id="mag-feature-img" src="" alt="Portada destacada" />
+              </div>
+              <div class="mag-feature-copy">
+                <h2 class="mag-feature-title" id="mag-feature-title">Cargando lanzamiento...</h2>
+                <p class="mag-feature-author" id="mag-feature-author"></p>
+                <p class="mag-feature-excerpt" id="mag-feature-excerpt"></p>
+                <button class="btn btn-accent" id="mag-feature-btn" style="padding: 10px 20px; font-size: 0.8rem;" onclick="irASeccion('preview')">Leer primeras páginas</button>
+                <div class="mag-feature-dots" id="mag-feature-dots"></div>
+              </div>
+            </article>
+          </div>
 
-      <section id="catalogo" class="obras-section">
-        <h2 class="section-title-center">Destacados</h2>
-        <div class="slider-container">
-          <div class="slider-track-wrapper">
-            <div id="catalog-track" class="slider-track"></div>
+          <div>
+            <div class="mag-section-bar">
+              <span class="mag-kicker">En Sala de Lectura</span>
+              <button class="mag-link-more" onclick="irASeccion('sala')">Abrir sala →</button>
+            </div>
+            <div class="mag-sidebar-viewport" id="mag-sidebar-viewport">
+              <div class="mag-sidebar-track" id="mag-recent-list">
+                <p style="font-size: 0.88rem; color: var(--text-muted);">Cargando obras del archivo...</p>
+              </div>
+            </div>
+           </div>
+        </section>
+
+        <!-- FRANJA 2: Selección del Archivo Abierto -->
+        <section>
+          <div class="mag-section-bar">
+            <span class="mag-kicker">Archivo Literario • Libre Acceso</span>
+            <button class="mag-link-more" onclick="irASeccion('obras')">Ver catálogo completo →</button>
           </div>
-          <div class="slider-controls" id="slider-controls" style="display: none;">
-            <button class="slider-btn" id="prev-btn" aria-label="Anterior">‹</button>
-            <div class="slider-dots" id="slider-dots"></div>
-            <button class="slider-btn" id="next-btn" aria-label="Siguiente">›</button>
+          <div class="mag-books-viewport" id="mag-books-viewport">
+            <div class="mag-books-track" id="mag-books-row"></div>
           </div>
-        </div>
-      </section>
+        </section>
+
+        <!-- FRANJA 3: Voces del Archivo (Autores) + Formación (Talleres) -->
+        <section class="mag-split-grid">
+          <div>
+            <div class="mag-section-bar">
+              <span class="mag-kicker">Voces del Archivo</span>
+              <button class="mag-link-more" onclick="irASeccion('autores')">Todos los autores →</button>
+            </div>
+            <div class="mag-authors-stack" id="mag-authors-stack"></div>
+          </div>
+
+          <div>
+            <div class="mag-section-bar">
+              <span class="mag-kicker">Talleres Virtuales</span>
+              <button class="mag-link-more" onclick="irASeccion('talleres')">Ver programas →</button>
+            </div>
+            <div id="mag-taller-slot"></div>
+          </div>
+        </section>
+
+        <!-- FRANJA 4: Colofón Editorial (Visión, Misión y Estudio) -->
+        <section class="mag-manifesto-strip">
+          <div class="mag-manifesto-col">
+            <h3>Visión</h3>
+            <p>
+              Consolidarnos como la plataforma digital de referencia regional para la preservación, circulación y lectura de libre acceso de obras locales, rescatando la memoria colectiva y sirviendo como vitrina activa para nuestros creadores.
+            </p>
+          </div>
+          <div class="mag-manifesto-col">
+            <h3>Misión</h3>
+            <p>
+              Democratizar la lectura mediante el acceso libre a obras en PDF y talleres virtuales, acortando distancias entre creadores y lectores para salvaguardar la memoria escrita regional.
+            </p>
+          </div>
+          <div class="mag-manifesto-col">
+            <h3>Estudio Editorial</h3>
+            <p>
+              Acompañamos manuscritos desde la mentoría y corrección de estilo hasta su maquetación e impresión o edición digital.
+              <button type="button" onclick="irASeccion('edicion')" style="background: none; border: none; padding: 0; color: var(--brand-accent); font: inherit; font-weight: 600; text-decoration: underline; cursor: pointer; margin-left: 4px;">Conocer el estudio →</button>
+            </p>
+          </div>
+        </section>
+
+      </div>
     </main>
 
+    <!-- VISTA CATÁLOGO GENERAL DE OBRAS -->
     <main id="view-obras" class="page-view">
       <section class="obras-section">
         <div style="text-align: center; margin-bottom: 12px;">
@@ -2185,7 +2550,6 @@
 
         <div id="obras-grid-container" class="obras-grid"></div>
 
-        <!-- Aviso discreto de convocatoria para autores al pie del catálogo -->
         <!-- Aviso discreto de convocatoria para autores al pie del catálogo -->
         <aside style="width: 100%; max-width: 820px; margin-top: 16px; padding-top: 22px; border-top: 1px solid rgba(43, 35, 29, 0.12); text-align: left; font-size: 0.92rem; color: var(--text-muted); line-height: 1.65;">
           <p style="margin-bottom: 10px;">
@@ -2448,7 +2812,7 @@
     </main>
 
     <footer style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 50px 0; font-size: 0.85rem; color: var(--text-muted); font-weight: 500;">
-      <a href="https://patreon.com/AugustoAnibalToledo?utm_medium=unknown&utm_source=join_link&utm_campaign=creatorshare_creator&utm_content=copyLink" target="_blank" rel="noopener noreferrer" class="btn" style="color: var(--brand-accent); font-size: 0.84rem; padding: 11px 24px;">
+      <a href="https://patreon.com/AugustoAnibalToledo?utm_medium=unknown&amp;utm_source=join_link&amp;utm_campaign=creatorshare_creator&amp;utm_content=copyLink" target="_blank" rel="noopener noreferrer" class="btn" style="color: var(--brand-accent); font-size: 0.84rem; padding: 11px 24px;">
         ☕ Un café para La Cartapecora
       </a>
       <div style="display: inline-flex; align-items: center; gap: 8px; background: var(--bg); box-shadow: var(--nm-pressed); padding: 8px 18px; border-radius: var(--radius-pill);">
@@ -2475,7 +2839,7 @@
         </div>
         <div class="modal-item">
           <strong>Apoya el archivo abierto</strong>
-          <a href="https://patreon.com/AugustoAnibalToledo?utm_medium=unknown&utm_source=join_link&utm_campaign=creatorshare_creator&utm_content=copyLink" target="_blank" rel="noopener noreferrer" style="color: var(--brand-accent); font-weight: 600; text-decoration: none;">☕ Un café para La Cartapecora (Patreon) →</a>
+          <a href="https://patreon.com/AugustoAnibalToledo?utm_medium=unknown&amp;utm_source=join_link&amp;utm_campaign=creatorshare_creator&amp;utm_content=copyLink" target="_blank" rel="noopener noreferrer" style="color: var(--brand-accent); font-weight: 600; text-decoration: none;">☕ Un café para La Cartapecora (Patreon) →</a>
         </div>
         <div class="modal-item">
           <strong>Ubicación</strong>
@@ -2505,13 +2869,10 @@
       supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
     }
 
-    let currentIndex = 0;
     let currentTallerIndex = 0;
     let studioSlideIdx = 0;
     let studioAutoTimer = null;
     let talleresAutoTimer = null;
-    let catalogAutoTimer = null;
-    let totalSlides = 0;
     let totalTalleresSlides = 0;
     let librosData = [];
     let autoresData = [];
@@ -2540,9 +2901,16 @@
     let previewPhotoIdx = 0;
     let previewBookIdx = 0;
     let previewPhotoTimer = null;
+    let magPreviewIdx = 0;
     let previewBookTimer = null;
+    let magPreviewTimer = null;
+    let magSalaGroupIdx = 0;
+    let magSalaTimer = null;
+    let magBooksPageIdx = 0;
+    let magBooksTimer = null;
 
     function irAInicio() {
+      document.body.classList.add('is-home');
       document.querySelectorAll('.page-view').forEach(view => view.classList.remove('active-view'));
       document.getElementById('view-home').classList.add('active-view');
       document.querySelectorAll('.nav-link').forEach(btn => btn.classList.remove('active'));
@@ -2550,6 +2918,7 @@
     }
 
     function irASeccion(seccion) {
+      document.body.classList.remove('is-home');
       document.querySelectorAll('.page-view').forEach(view => view.classList.remove('active-view'));
       document.querySelectorAll('.nav-link').forEach(btn => btn.classList.remove('active'));
 
@@ -2602,13 +2971,11 @@
         textoElemento.textContent = textoCompleto;
         botonElemento.textContent = " (Mostrar menos)";
         botonElemento.dataset.expanded = "true";
-        if (prefix === 'slider-resena' && catalogAutoTimer) clearInterval(catalogAutoTimer);
       } else {
         const palabras = textoCompleto.trim().split(/\s+/);
         textoElemento.textContent = palabras.slice(0, limitePalabras).join(' ') + '...';
         botonElemento.textContent = " (Seguir leyendo...)";
         botonElemento.dataset.expanded = "false";
-        if (prefix === 'slider-resena') iniciarAutoSlideCatalog();
       }
     }
 
@@ -2706,6 +3073,230 @@
       if (raw.startsWith('http://') || raw.startsWith('https://')) return raw;
       const cleanPath = decodeURIComponent(raw).replace(/^\//, '').split('/').map(seg => encodeURIComponent(seg)).join('/');
       return `${SUPABASE_URL}/storage/v1/object/public/PRIMERAS_PAGINAS/${cleanPath}`;
+    }
+
+    /* =====================================================================
+       PORTADA MAGAZINE (RENDERIZADO DINÁMICO DESDE SUPABASE)
+       ===================================================================== */
+    function renderPortadaMagazine() {
+      const fallbackCover = `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/200/svg" width="220" height="330" viewBox="0 0 220 330"><rect width="100%" height="100%" fill="%23d8d3cd"/></svg>`;
+
+      /* 1. Bloque principal: carrusel automático de lanzamientos activos en Preview */
+      if (previewItems && previewItems.length > 0) {
+        const pintarSlidePortada = (idx) => {
+          magPreviewIdx = (idx + previewItems.length) % previewItems.length;
+          const lead = previewItems[magPreviewIdx];
+          const imgEl = document.getElementById('mag-feature-img');
+          if (imgEl) {
+            imgEl.src = obtenerUrlArchivoPreview(lead.portada_url, fallbackCover);
+            imgEl.onerror = function() { this.onerror = null; this.src = fallbackCover; };
+          }
+          const titleEl = document.getElementById('mag-feature-title');
+          const authorEl = document.getElementById('mag-feature-author');
+          const excerptEl = document.getElementById('mag-feature-excerpt');
+          const btnEl = document.getElementById('mag-feature-btn');
+
+          if (titleEl) titleEl.textContent = lead.titulo || 'Próximo lanzamiento';
+          if (authorEl) authorEl.textContent = lead.autor || '';
+          if (btnEl) {
+            btnEl.onclick = () => {
+              previewActiveIdx = magPreviewIdx;
+              irASeccion('preview');
+            };
+          }
+
+          if (excerptEl) {
+            const lineas = (lead.sinopsis || '').split(/\r?\n/).map(l => l.trim()).filter(l => l && !/^(ISBN|Editorial|Publicado|Idioma|Páginas|Formato|Edición)\s*:/i.test(l));
+            const textoLimpio = lineas.join(' ').replace(/\bISBN\s*[:\-]?\s*[0-9Xx\-]{10,17}\b/gi, '').trim();
+            const palabras = textoLimpio.split(/\s+/);
+            excerptEl.textContent = palabras.length > 34 ? palabras.slice(0, 34).join(' ') + '...' : textoLimpio;
+          }
+
+          document.querySelectorAll('#mag-feature-dots .dot').forEach((d, i) => {
+            d.classList.toggle('active', i === magPreviewIdx);
+          });
+        };
+
+        const dotsWrap = document.getElementById('mag-feature-dots');
+        if (dotsWrap) {
+          dotsWrap.innerHTML = '';
+          if (previewItems.length > 1) {
+            previewItems.forEach((_, i) => {
+              const dot = document.createElement('div');
+              dot.className = `dot ${i === 0 ? 'active' : ''}`;
+              dot.onclick = () => pintarSlidePortada(i);
+              dotsWrap.appendChild(dot);
+            });
+          }
+        }
+
+        pintarSlidePortada(0);
+
+        if (magPreviewTimer) clearInterval(magPreviewTimer);
+        if (previewItems.length > 1) {
+          magPreviewTimer = setInterval(() => pintarSlidePortada(magPreviewIdx + 1), 5500);
+          const box = document.getElementById('mag-feature-box');
+          if (box) {
+            box.onmouseenter = () => clearInterval(magPreviewTimer);
+            box.onmouseleave = () => {
+              clearInterval(magPreviewTimer);
+              magPreviewTimer = setInterval(() => pintarSlidePortada(magPreviewIdx + 1), 5500);
+            };
+          }
+        }
+      }
+
+      /* 2. Lista lateral (3 obras) + Franja de 4 portadas */
+      if (librosData && librosData.length > 0) {
+        const recentList = document.getElementById('mag-recent-list');
+        if (recentList) {
+          recentList.innerHTML = '';
+          recentList.style.transform = 'translateY(0)';
+          if (magSalaTimer) clearInterval(magSalaTimer);
+          magSalaGroupIdx = 0;
+
+          const tamGrupo = 4;
+          const grupos = [];
+          for (let i = 0; i < librosData.length; i += tamGrupo) {
+            grupos.push(librosData.slice(i, i + tamGrupo));
+          }
+
+          grupos.forEach((grupo, gIdx) => {
+            const pageEl = document.createElement('div');
+            pageEl.className = 'mag-sidebar-group';
+
+            grupo.forEach((libro, idx) => {
+              const idLibro = libro.id || `mag-rec-${gIdx}-${idx}`;
+              const row = document.createElement('div');
+              row.className = 'mag-list-item';
+              row.innerHTML = `
+                <div>
+                  <h4 class="mag-list-title">${libro.titulo || 'Sin título'}</h4>
+                  <p class="mag-list-meta">${libro.autor || ''}${libro.ano ? ' • ' + libro.ano : ''}</p>
+                </div>
+                ${esPDFLegibleEnSala(libro)
+                  ? `<button class="mag-inline-action" onclick="abrirEnSala('${idLibro}')">Leer</button>`
+                  : `<button class="mag-inline-action" onclick="irASeccion('obras')">Ver</button>`}
+              `;
+              pageEl.appendChild(row);
+            });
+
+            recentList.appendChild(pageEl);
+          });
+
+          if (grupos.length > 1) {
+            const avanzarGrupoSala = () => {
+              magSalaGroupIdx = (magSalaGroupIdx + 1) % grupos.length;
+              recentList.style.transform = `translateY(-${magSalaGroupIdx * 365}px)`;
+            };
+
+            magSalaTimer = setInterval(avanzarGrupoSala, 5000);
+            const viewport = document.getElementById('mag-sidebar-viewport');
+            if (viewport) {
+              viewport.onmouseenter = () => clearInterval(magSalaTimer);
+              viewport.onmouseleave = () => {
+                clearInterval(magSalaTimer);
+                magSalaTimer = setInterval(avanzarGrupoSala, 5000);
+              };
+            }
+          }
+        }
+
+        const booksRow = document.getElementById('mag-books-row');
+        if (booksRow) {
+          booksRow.innerHTML = '';
+          booksRow.style.transform = 'translateX(0)';
+          if (magBooksTimer) clearInterval(magBooksTimer);
+          magBooksPageIdx = 0;
+
+          const tamPagina = 4;
+          const paginasLibros = [];
+          for (let i = 0; i < librosData.length; i += tamPagina) {
+            paginasLibros.push(librosData.slice(i, i + tamPagina));
+          }
+
+          paginasLibros.forEach((pagina, pIdx) => {
+            const pageEl = document.createElement('div');
+            pageEl.className = 'mag-books-page';
+
+            pagina.forEach((libro, idx) => {
+              const idLibro = libro.id || `mag-grid-${pIdx}-${idx}`;
+              const card = document.createElement('article');
+              card.className = 'mag-book-card';
+              card.onclick = () => esPDFLegibleEnSala(libro) ? abrirEnSala(idLibro) : irASeccion('obras');
+              card.innerHTML = `
+                <div class="mag-book-thumb">
+                  <img src="${obtenerUrlPortada(libro)}" alt="${libro.titulo || ''}" loading="lazy" onerror="this.onerror=null; this.src='${fallbackCover}'">
+                </div>
+                <h4>${libro.titulo || 'Sin título'}</h4>
+                <span>${libro.autor || ''}${libro.genero ? ' • ' + libro.genero : ''}</span>
+              `;
+              pageEl.appendChild(card);
+            });
+
+            booksRow.appendChild(pageEl);
+          });
+
+          if (paginasLibros.length > 1) {
+            const avanzarLibrosPortada = () => {
+              magBooksPageIdx = (magBooksPageIdx + 1) % paginasLibros.length;
+              booksRow.style.transform = `translateX(-${magBooksPageIdx * 100}%)`;
+            };
+
+            magBooksTimer = setInterval(avanzarLibrosPortada, 6000);
+            const viewport = document.getElementById('mag-books-viewport');
+            if (viewport) {
+              viewport.onmouseenter = () => clearInterval(magBooksTimer);
+              viewport.onmouseleave = () => {
+                clearInterval(magBooksTimer);
+                magBooksTimer = setInterval(avanzarLibrosPortada, 6000);
+              };
+            }
+          }
+        }
+      }    
+
+      /* 3. Voces del archivo (3 autores destacados) */
+      if (autoresData && autoresData.length > 0) {
+        const authorsStack = document.getElementById('mag-authors-stack');
+        const fallbackAvatar = `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/200/svg" width="64" height="64" viewBox="0 0 64 64"><rect width="100%" height="100%" fill="%23d8d3cd"/></svg>`;
+        if (authorsStack) {
+          authorsStack.innerHTML = '';
+          autoresData.slice(0, 3).forEach(autor => {
+            const bio = (autor.biodata || autor.biografia || '').trim();
+            const palabras = bio.split(/\s+/);
+            const extracto = palabras.length > 20 ? palabras.slice(0, 20).join(' ') + '...' : bio;
+            const row = document.createElement('div');
+            row.className = 'mag-author-row';
+            row.innerHTML = `
+              <img class="mag-author-pic" src="${obtenerUrlFotoAutor(autor)}" alt="${autor.nombre || ''}" loading="lazy" onerror="this.onerror=null; this.src='${fallbackAvatar}'">
+              <div class="mag-author-text">
+                <h4>${autor.nombre || ''}</h4>
+                <p>${extracto}</p>
+              </div>
+            `;
+            authorsStack.appendChild(row);
+          });
+        }
+      }
+
+      /* 4. Taller destacado */
+      if (talleresData && talleresData.length > 0) {
+        const tallerSlot = document.getElementById('mag-taller-slot');
+        const taller = talleresData[0];
+        if (tallerSlot && taller) {
+          tallerSlot.innerHTML = `
+            <article class="mag-taller-card">
+              <img class="mag-taller-img" src="${obtenerUrlFotoTaller(taller)}" alt="${taller.titulo || ''}" loading="lazy">
+              <div class="mag-taller-body">
+                <h4>${taller.titulo || ''}</h4>
+                <p>${taller.subtitulo || ''}</p>
+                <button class="btn" style="padding: 9px 18px; font-size: 0.78rem; margin-top: 4px;" onclick="irASeccion('talleres')">Revisar programa</button>
+              </div>
+            </article>
+          `;
+        }
+      }
     }
 
     /* =====================================================================
@@ -3079,6 +3670,7 @@
 
       if (!supabaseClient) {
         previewItems = fallbackDemo;
+        renderPortadaMagazine();
         return;
       }
 
@@ -3098,6 +3690,8 @@
         console.error('Error cargando Preview:', err.message);
         previewItems = fallbackDemo;
       }
+
+      renderPortadaMagazine();
 
       if (document.getElementById('view-preview').classList.contains('active-view')) {
         renderPreviewTabs();
@@ -3304,96 +3898,8 @@
     }
 
     /* =====================================================================
-       RENDERIZADO DE SLIDER DESTACADOS Y GRILLAS
+       RENDERIZADO DE GRILLAS (OBRAS, AUTORES, ESTUDIO EDITORIAL)
        ===================================================================== */
-    function renderSlider(libros) {
-      const track = document.getElementById('catalog-track');
-      const controls = document.getElementById('slider-controls');
-      const dotsContainer = document.getElementById('slider-dots');
-
-      track.innerHTML = '';
-      dotsContainer.innerHTML = '';
-      totalSlides = libros.length;
-
-      if (totalSlides === 0) {
-        track.innerHTML = '<p style="color: var(--text-muted); font-size: 0.9rem; text-align: center; width: 100%;">No hay publicaciones en este momento.</p>';
-        controls.style.display = 'none';
-        return;
-      }
-
-      const fallbackSVG = `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/200/svg" width="220" height="330" viewBox="0 0 220 330"><rect width="100%" height="100%" fill="%23d8d3cd"/></svg>`;
-
-      libros.forEach((libro, idx) => {
-        const idLibro = libro.id || `slide-${idx}`;
-        const titulo = libro.titulo || libro.title || 'Sin Título';
-        const autor = libro.autor || libro.author || 'Autor Desconocido';
-        const ano = libro.ano || libro.year || '';
-        const genero = libro.genero || libro.genre || '';
-        const resenaCompleta = libro.resena || libro.description || libro.sinopsis || 'Sin reseña.';
-        const isbn = libro.isbn || '';
-        const depositoLegal = libro['deposito legal'] || libro.deposito_legal || '';
-
-        const palabrasResena = resenaCompleta.trim().split(/\s+/);
-        const esResenaLarga = palabrasResena.length > 28;
-        const resenaInicial = esResenaLarga ? palabrasResena.slice(0, 28).join(' ') + '...' : resenaCompleta;
-        const resenaCodificada = encodeURIComponent(resenaCompleta);
-
-        let metaExtraText = [];
-        if (isbn) metaExtraText.push(`ISBN: ${isbn}`);
-        if (depositoLegal) metaExtraText.push(`D.L.: ${depositoLegal}`);
-        const metaExtraHTML = metaExtraText.length > 0 ? `<p class="book-meta-extra">${metaExtraText.join('  |  ')}</p>` : '';
-
-        const url_portada = obtenerUrlPortada(libro);
-        const url_pdf = obtenerUrlPDF(libro);
-        const legibleEnSala = esPDFLegibleEnSala(libro);
-        const esDOI = url_pdf.includes('doi.org');
-        const textoBoton = esDOI ? 'Ver en repositorio DOI' : 'Descargar PDF';
-        const etiquetaTipo = esDOI ? 'DOI' : 'PDF';
-
-        const slide = document.createElement('div');
-        slide.className = 'slide-item';
-        slide.innerHTML = `
-          <div class="cover-wrapper">
-            <img src="${url_portada}" alt="Portada" loading="lazy" onerror="this.onerror=null"; this.src='${fallbackSVG}'>
-          </div>
-          <div class="book-info">
-            <h3 class="book-title">${titulo}</h3>
-            <p class="book-author">${autor} ${ano ? '• ' + ano : ''}</p>
-            ${metaExtraHTML}
-            <div class="book-tags">
-              ${genero ? `<span class="tag">${genero.toLowerCase()}</span>` : ''}
-              <span class="tag">${etiquetaTipo}</span>
-            </div>
-            <p class="book-description">
-              <span id="slider-resena-text-${idLibro}">${resenaInicial}</span>
-              ${esResenaLarga ? `
-                <button 
-                  id="slider-resena-btn-${idLibro}" 
-                  class="btn-toggle-inline" 
-                  data-expanded="false" 
-                  onclick="toggleTextoInSitu('${idLibro}', 'slider-resena', '${resenaCodificada}', 28)"
-                > (Seguir leyendo...)</button>
-              ` : ''}
-            </p>
-            <div class="book-actions">
-              ${legibleEnSala ? `<button class="btn btn-accent" onclick="abrirEnSala('${idLibro}')">Leer en sala</button>` : ''}
-              ${url_pdf !== '#' ? `<button class="btn" onclick="downloadPDF('${url_pdf}', '${titulo.replace(/[^a-z0-9]/gi, '_').toLowerCase()}.pdf')">${textoBoton}</button>` : ''}
-            </div>
-          </div>
-        `;
-        track.appendChild(slide);
-
-        const dot = document.createElement('div');
-        dot.className = `dot ${idx === 0 ? 'active' : ''}`;
-        dot.addEventListener('click', () => goToSlide(idx));
-        dotsContainer.appendChild(dot);
-      });
-
-      controls.style.display = totalSlides > 1 ? 'flex' : 'none';
-      updateSlider();
-      iniciarAutoSlideCatalog();
-    }
-
     function renderGridObras(libros) {
       const gridContainer = document.getElementById('obras-grid-container');
       gridContainer.innerHTML = '';
@@ -3693,45 +4199,6 @@
       });
     }
 
-    function goToSlide(index) {
-      if (totalSlides === 0) return;
-      if (index < 0) currentIndex = totalSlides - 1;
-      else if (index >= totalSlides) currentIndex = 0;
-      else currentIndex = index;
-      updateSlider();
-    }
-
-    function updateSlider() {
-      const track = document.getElementById('catalog-track');
-      if (!track) return;
-      track.style.transform = `translateX(-${currentIndex * 100}%)`;
-      const dots = document.querySelectorAll('#slider-dots .dot');
-      dots.forEach((dot, idx) => {
-        dot.classList.toggle('active', idx === currentIndex);
-      });
-    }
-
-    function iniciarAutoSlideCatalog() {
-      if (catalogAutoTimer) clearInterval(catalogAutoTimer);
-      if (totalSlides <= 1) return;
-
-      catalogAutoTimer = setInterval(() => {
-        goToSlide(currentIndex + 1);
-      }, 5000);
-
-      const container = document.querySelector('#catalogo .slider-container');
-      if (container) {
-        container.onmouseenter = () => clearInterval(catalogAutoTimer);
-        container.onmouseleave = () => {
-          clearInterval(catalogAutoTimer);
-          catalogAutoTimer = setInterval(() => goToSlide(currentIndex + 1), 5000);
-        };
-      }
-    }
-
-    document.getElementById('prev-btn').addEventListener('click', () => goToSlide(currentIndex - 1));
-    document.getElementById('next-btn').addEventListener('click', () => goToSlide(currentIndex + 1));
-
     /* =====================================================================
        LÓGICA DE TALLERES (AUTO-SLIDER + FICHA COMPLETA AL CLIC)
        ===================================================================== */
@@ -3878,6 +4345,7 @@
 
         seleccionarTaller(0, false);
         iniciarAutoSlideTalleres();
+        renderPortadaMagazine();
       } catch (err) {
         console.error('Error cargando talleres:', err.message);
       }
@@ -3889,7 +4357,8 @@
         let { data: libros, error } = await supabaseClient.from('libros').select('*');
         if (error) throw error;
         librosData = libros || [];
-        renderSlider(librosData);
+        renderPortadaMagazine();
+        
         if (document.getElementById('view-obras').classList.contains('active-view')) {
           renderGridObras(librosData);
         }
@@ -3910,6 +4379,7 @@
         let { data: autores, error } = await supabaseClient.from('autores').select('*');
         if (!error) {
           autoresData = autores || [];
+          renderPortadaMagazine();
           if (document.getElementById('view-autores').classList.contains('active-view')) {
             renderGridAutores(autoresData);
           }
