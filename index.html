@@ -2176,25 +2176,27 @@
 
     <main id="view-obras" class="page-view">
       <section class="obras-section">
-        <article class="about-card" style="width: 100%; max-width: 820px; margin-bottom: 20px; text-align: center; padding: 28px 32px;">
-          <h2 style="font-size: 1rem; margin-bottom: 8px; text-transform: none; letter-spacing: 0.02em;">¿Quieres participar y compartir tu obra?</h2>
-          <p style="text-align: center; margin-bottom: 16px; font-size: 0.92rem;">
-            Si deseas compartir tu obra (publicada, agotada en edición física o libro editado/publicado digitalmente), envía al correo de contacto los siguientes requisitos:
+        <div style="text-align: center; margin-bottom: 12px;">
+          <h2 class="section-title-center" style="margin-bottom: 6px;">Catálogo General de Obras</h2>
+          <p style="font-size: 0.9rem; color: var(--text-muted); max-width: 580px; margin: 0 auto;">
+            Archivo de libre acceso para lectura en sala y descarga directa.
           </p>
-          <ul style="list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 18px; font-size: 0.85rem; font-weight: 600; color: var(--text-dark);">
-            <li style="background: var(--bg); box-shadow: var(--nm-pressed); padding: 6px 14px; border-radius: var(--radius-pill);">📄 Biodata (300 palabras máx.)</li>
-            <li style="background: var(--bg); box-shadow: var(--nm-pressed); padding: 6px 14px; border-radius: var(--radius-pill);">📚 Libro en formato PDF</li>
-            <li style="background: var(--bg); box-shadow: var(--nm-pressed); padding: 6px 14px; border-radius: var(--radius-pill);">📸 Foto del autor</li>
-            <li style="background: var(--bg); box-shadow: var(--nm-pressed); padding: 6px 14px; border-radius: var(--radius-pill);">📝 Reseña del libro (200 palabras máx.)</li>
-          </ul>
-          <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px;">
-            <button class="btn" onclick="abrirContacto()">Enviar requisitos vía email</button>
-            <a href="https://patreon.com/AugustoAnibalToledo?utm_medium=unknown&utm_source=join_link&utm_campaign=creatorshare_creator&utm_content=copyLink" target="_blank" rel="noopener noreferrer" class="btn" style="color: var(--brand-accent);">☕ Un café para La Cartapecora</a>
-          </div>
-        </article>
+        </div>
 
-        <h2 class="section-title-center">Catálogo General de Obras</h2>
         <div id="obras-grid-container" class="obras-grid"></div>
+
+        <!-- Aviso discreto de convocatoria para autores al pie del catálogo -->
+        <!-- Aviso discreto de convocatoria para autores al pie del catálogo -->
+        <aside style="width: 100%; max-width: 820px; margin-top: 16px; padding-top: 22px; border-top: 1px solid rgba(43, 35, 29, 0.12); text-align: left; font-size: 0.92rem; color: var(--text-muted); line-height: 1.65;">
+          <p style="margin-bottom: 10px;">
+            <strong style="color: var(--text-dark); font-weight: 600;">Convocatoria abierta:</strong> Si eres autor y deseas integrar tu libro (publicado, agotado en papel o edición digital) al repositorio, remite al correo de contacto: <strong style="color: var(--text-dark);">1)</strong> Biodata (máx. 300 palabras), <strong style="color: var(--text-dark);">2)</strong> Archivo de la obra en PDF, <strong style="color: var(--text-dark);">3)</strong> Fotografía del autor y <strong style="color: var(--text-dark);">4)</strong> Reseña del libro (máx. 200 palabras).
+          </p>
+          <button
+            type="button"
+            onclick="abrirContacto()"
+            style="background: none; border: none; padding: 0; color: var(--brand-accent); font: inherit; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.82rem; cursor: pointer;"
+          >Enviar obra →</button>
+        </aside>
       </section>
     </main>
 
