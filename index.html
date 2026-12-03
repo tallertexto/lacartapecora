@@ -3226,7 +3226,7 @@ body.is-home .main-nav {
               card.onclick = () => esPDFLegibleEnSala(libro) ? abrirEnSala(idLibro) : irASeccion('obras');
               card.innerHTML = `
                 <div class="mag-book-thumb">
-                  <img src="${obtenerUrlPortada(libro)}" alt="${libro.titulo || ''}" loading="lazy" onerror="this.onerror=null; this.src='${fallbackCover}'">
+                  <img src="${obtenerUrlPortada(libro)}" alt="${libro.titulo || ''}" loading="lazy" onerror="this.onerror=null"; this.src='${fallbackCover}'>
                 </div>
                 <h4>${libro.titulo || 'Sin título'}</h4>
                 <span>${libro.autor || ''}${libro.genero ? ' • ' + libro.genero : ''}</span>
@@ -3269,7 +3269,7 @@ body.is-home .main-nav {
             const row = document.createElement('div');
             row.className = 'mag-author-row';
             row.innerHTML = `
-              <img class="mag-author-pic" src="${obtenerUrlFotoAutor(autor)}" alt="${autor.nombre || ''}" loading="lazy" onerror="this.onerror=null; this.src='${fallbackAvatar}'">
+              <img class="mag-author-pic" src="${obtenerUrlFotoAutor(autor)}" alt="${autor.nombre || ''}" loading="lazy" onerror="this.onerror=null"; this.src='${fallbackAvatar}'>
               <div class="mag-author-text">
                 <h4>${autor.nombre || ''}</h4>
                 <p>${extracto}</p>
