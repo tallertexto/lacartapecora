@@ -7,14 +7,12 @@
    ========================================================================== */
 
 :root {
-  /* Palette tokens (dealt via design-taste-frontend: limewash-ochre) */
+  /* Palette tokens (limewash-ochre) */
   --p-bg: #f4efe5;
   --p-surface: #ece5d8;
   --p-surface-deep: #e3dac8;
   --p-ink: #29251e;
   --p-muted: #61584b;
-  --p-accent: #8c6418;
-  --p-accent-ink: #ffffff;
   --p-action: #7a5512;
   --p-action-hover: #5f410d;
   --p-action-ink: #ffffff;
@@ -31,21 +29,14 @@
   --p-inv-rule-strong: rgba(244, 239, 229, 0.28);
 
   /* Compatibility aliases required by inline styles in app.js */
-  --bg: var(--p-bg);
   --text-dark: var(--p-ink);
   --text-muted: var(--p-muted);
   --brand-accent: var(--p-action);
   --lux-pearl: var(--p-inv-ink);
-  --lux-gold: var(--p-inv-accent);
-  --lux-obsidian: var(--p-inv-bg);
-  --lux-forest: var(--p-inv-bg);
-  --lux-olive: var(--p-inv-surface);
-  --lux-bronze: #42382c;
 
   /* Hairlines */
   --rule: rgba(41, 37, 30, 0.14);
   --rule-strong: rgba(41, 37, 30, 0.30);
-  --rule-accent: rgba(122, 85, 18, 0.42);
 
   /* Typography */
   --font-display: "Newsreader", Georgia, "Times New Roman", serif;
@@ -55,16 +46,13 @@
   --display-tracking-xl: -0.025em;
 
   /* Scale */
-  --t-h1: clamp(2.15rem, 3.8vw, 3.35rem);
   --t-h2: clamp(1.6rem, 2.5vw, 2.2rem);
-  --t-h3: clamp(1.25rem, 1.7vw, 1.55rem);
   --t-lead: clamp(1.05rem, 1.3vw, 1.2rem);
   --t-body: 1rem;
   --t-small: 0.875rem;
   --t-label: 0.8125rem;
 
-  /* Spacing rhythm (4, 8, 12, 16, 24, 32, 48, 64, 96) */
-  --s-1: 4px;
+  /* Spacing rhythm */
   --s-2: 8px;
   --s-3: 12px;
   --s-4: 16px;
@@ -84,7 +72,6 @@
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
   --ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
   --m-in: 150ms;
-  --m-out: 120ms;
   --m-press: 90ms;
   --m-img: 520ms;
 
@@ -174,36 +161,40 @@ a {
 
 /* ==========================================================================
    HEADER & EDITORIAL NAVIGATION BAR
-   Opaque ground, 1px hairline rule, visible on all views
+   Centered identity nameplate matching root index.html + editorial hairline nav
    ========================================================================== */
 header.site-header {
-  position: sticky;
-  top: 0;
+  position: relative;
   z-index: 50;
   background-color: var(--p-bg);
   border-bottom: 1px solid var(--rule);
   width: 100%;
+  padding: 44px 0 18px;
 }
 
 .header-layout {
-  min-height: var(--nav-h);
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: space-between;
-  gap: var(--s-5);
-  padding: 12px 0;
+  text-align: center;
+  gap: 20px;
+  padding: 0;
 }
 
 .brand-group {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 14px;
+  text-align: center;
+  gap: 18px;
+  width: 100%;
+  max-width: 100%;
   min-width: 0;
 }
 
 .logo-container {
-  width: 44px;
-  height: 44px;
+  width: 110px;
+  height: 110px;
   padding: 0;
   border: none;
   background: transparent;
@@ -213,7 +204,7 @@ header.site-header {
   cursor: pointer;
   flex-shrink: 0;
   border-radius: 50%;
-  transition: transform var(--m-in) var(--ease);
+  transition: transform 0.3s ease;
 }
 
 .logo-container img {
@@ -225,38 +216,58 @@ header.site-header {
 .brand-identity {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  text-align: left;
-  cursor: pointer;
-  background: none;
-  border: none;
-  padding: 0;
+  align-items: center;
+  text-align: center;
+  width: 100%;
+  max-width: 100%;
   min-width: 0;
 }
 
 .brand-title {
-  font-family: var(--font-display);
-  font-size: 1.25rem;
-  font-weight: 400;
-  line-height: 1.1;
-  letter-spacing: var(--display-tracking);
-  color: var(--p-ink);
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: clamp(1.45rem, 4.3vw, 3.2rem);
+  line-height: 1.15;
+  font-weight: 280;
+  font-optical-sizing: none;
+  font-variation-settings:
+    'opsz' 72,
+    'wght' 280,
+    'SOFT' 100,
+    'WONK' 1;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  margin-right: -0.14em;
+  color: var(--brand-accent);
   white-space: nowrap;
+  max-width: 100%;
+}
+
+.brand-title-link {
+  color: inherit;
+  text-decoration: none;
+  display: inline-block;
 }
 
 .brand-subtitle {
   font-family: var(--font-text);
-  font-size: var(--t-label);
-  font-weight: 400;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 0.82rem;
   color: var(--p-muted);
-  line-height: 1.3;
-  margin-top: 2px;
+  line-height: 1.4;
+  margin-top: 8px;
+  max-width: 100%;
 }
 
 /* Navigation */
 .main-nav {
   display: flex;
   align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding-top: 12px;
+  border-top: 1px solid var(--rule);
 }
 
 .nav-toggle {
@@ -265,7 +276,7 @@ header.site-header {
   justify-content: center;
   gap: 8px;
   min-height: 44px;
-  padding: 0 14px;
+  padding: 0 18px;
   background: transparent;
   border: 1px solid var(--rule-strong);
   border-radius: var(--r-btn);
@@ -277,10 +288,11 @@ header.site-header {
 
 .nav-list {
   display: flex;
+  justify-content: center;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   list-style: none;
-  flex-wrap: nowrap;
+  flex-wrap: wrap;
 }
 
 .nav-link {
@@ -381,8 +393,7 @@ header.site-header {
   transition: background-color var(--m-in) var(--ease), border-color var(--m-in) var(--ease), color var(--m-in) var(--ease), transform var(--m-in) var(--ease);
 }
 
-.btn-accent,
-.btn--primary {
+.btn-accent {
   background-color: var(--p-action);
   border-color: var(--p-action);
   color: var(--p-action-ink);
@@ -405,17 +416,26 @@ header.site-header {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  min-height: 44px;
-  padding: 6px 0;
   background: none;
   border: none;
   font-family: var(--font-text);
   font-size: 0.9375rem;
   font-weight: 500;
-  color: var(--p-ink);
   text-decoration: none;
   cursor: pointer;
   transition: color var(--m-in) var(--ease);
+}
+
+.mag-link-more {
+  min-height: 44px;
+  padding: 6px 0;
+  color: var(--p-ink);
+}
+
+.editorial-text-link {
+  min-height: auto;
+  padding: 0 0 2px;
+  color: var(--p-action);
 }
 
 .mag-link-more::after,
@@ -424,7 +444,6 @@ header.site-header {
   position: absolute;
   left: 0;
   right: 0;
-  bottom: 9px;
   height: 1px;
   background-color: var(--p-action);
   transform: scaleX(0);
@@ -432,10 +451,8 @@ header.site-header {
   transition: transform var(--m-in) var(--ease);
 }
 
-.editorial-text-link {
-  min-height: auto;
-  padding: 0 0 2px;
-  color: var(--p-action);
+.mag-link-more::after {
+  bottom: 9px;
 }
 
 .editorial-text-link::after {
@@ -1903,8 +1920,7 @@ header.site-header {
   border-radius: var(--r-sm);
 }
 
-.preview-photos-viewport,
-#preview-photos-box .preview-auto-viewport {
+.preview-photos-viewport {
   position: relative;
   width: 100%;
   aspect-ratio: 4 / 3;
@@ -1919,8 +1935,7 @@ header.site-header {
   width: 100%;
 }
 
-.preview-photos-viewport .preview-auto-track,
-#preview-photos-box .preview-auto-track {
+.preview-photos-viewport .preview-auto-track {
   position: absolute;
   inset: 0;
   height: 100%;
@@ -2695,7 +2710,6 @@ footer.site-footer {
   color: var(--p-muted);
 }
 
-.footer-visits strong,
 #visitas-counter {
   font-weight: 600;
   color: var(--p-ink);
@@ -2841,7 +2855,6 @@ footer.site-footer {
   }
 
   .btn-accent:hover,
-  .btn--primary:hover,
   #sala-download-btn:hover {
     background-color: var(--p-action-hover);
     border-color: var(--p-action-hover);
@@ -2882,16 +2895,8 @@ footer.site-footer {
     background-color: var(--p-inv-ink);
   }
 
-  .mag-feature-box:hover .mag-feature-cover img {
-    transform: scale(1.025);
-  }
-
   .mag-book-card:hover {
     transform: translateY(-2px);
-  }
-
-  .mag-book-card:hover .mag-book-thumb img {
-    transform: scale(1.025);
   }
 
   .mag-book-card:hover h4 {
@@ -2905,9 +2910,12 @@ footer.site-footer {
     border-color: var(--rule-strong);
   }
 
+  .mag-feature-box:hover .mag-feature-cover img,
+  .mag-book-card:hover .mag-book-thumb img,
   .obra-card-item:hover .cover-wrapper img,
   .obra-card-item:hover .author-avatar-wrapper img,
-  .edicion-case-card:hover .edicion-cover img {
+  .edicion-case-card:hover .edicion-cover img,
+  #view-talleres .taller-hero-slide:hover img {
     transform: scale(1.025);
   }
 
@@ -2943,10 +2951,6 @@ footer.site-footer {
     color: var(--p-inv-accent-ink);
   }
 
-  #view-talleres .taller-hero-slide:hover img {
-    transform: scale(1.025);
-  }
-
   .modal-close-btn:hover {
     background-color: var(--p-ink);
     border-color: var(--p-ink);
@@ -2958,20 +2962,15 @@ footer.site-footer {
    RESPONSIVE BREAKPOINTS (1024, 820, 768, 390, 320)
    ========================================================================== */
 @media (max-width: 1080px) {
-  .header-layout {
-    flex-wrap: wrap;
-    row-gap: 10px;
-  }
-
   .nav-list {
-    flex-wrap: wrap;
     gap: 4px;
   }
 
   .editorial-masthead,
   .mag-sala-layout,
   .studio-bento-grid,
-  .edicion-showcase-grid {
+  .edicion-showcase-grid,
+  .preview-media-grid {
     grid-template-columns: 1fr;
   }
 
@@ -2984,10 +2983,7 @@ footer.site-footer {
     gap: var(--s-6);
   }
 
-  .obras-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
+  .obras-grid,
   .studio-pillars-row {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -2996,10 +2992,6 @@ footer.site-footer {
     grid-template-columns: 220px minmax(0, 1fr);
     padding: var(--s-6);
     gap: var(--s-6);
-  }
-
-  .preview-media-grid {
-    grid-template-columns: 1fr;
   }
 }
 
@@ -3026,17 +3018,14 @@ footer.site-footer {
     gap: var(--s-6);
   }
 
-  .preview-hero-card {
+  .preview-hero-card,
+  .studio-slide,
+  .studio-alt-card {
     grid-template-columns: 1fr;
   }
 
   .preview-hero-cover {
     max-width: 240px;
-  }
-
-  .studio-slide,
-  .studio-alt-card {
-    grid-template-columns: 1fr;
   }
 
   .studio-alt-card.reverse .studio-alt-media {
@@ -3047,19 +3036,31 @@ footer.site-footer {
     padding: var(--s-6) var(--s-5);
   }
 
-  .studio-alt-body {
-    padding: var(--s-5);
-  }
-
+  .studio-alt-body,
   .preview-interview-card,
   .preview-reader-panel {
     padding: var(--s-5);
   }
 }
 
+@media (max-width: 768px) {
+  header.site-header {
+    padding: 32px 0 16px;
+  }
+
+  .brand-title {
+    font-size: clamp(1.15rem, 4.3vw, 2.2rem);
+    letter-spacing: 0.1em;
+    margin-right: -0.1em;
+  }
+}
+
 @media (max-width: 680px) {
   .brand-subtitle {
-    display: none;
+    display: block;
+    font-size: 0.76rem;
+    letter-spacing: 0.08em;
+    padding: 0 4px;
   }
 
   .nav-toggle {
@@ -3068,9 +3069,7 @@ footer.site-footer {
 
   .main-nav {
     display: none;
-    width: 100%;
     padding-top: 8px;
-    border-top: 1px solid var(--rule);
   }
 
   .main-nav.is-open {
@@ -3090,7 +3089,8 @@ footer.site-footer {
     border-bottom: 1px solid var(--rule);
   }
 
-  .nav-link::after {
+  .nav-link::after,
+  .mag-preview-sep {
     display: none;
   }
 
@@ -3112,13 +3112,8 @@ footer.site-footer {
     gap: 2px;
   }
 
-  .mag-preview-sep {
-    display: none;
-  }
-
   .mag-feature-box {
     grid-template-columns: 1fr;
-    padding: 0;
     gap: var(--s-5);
   }
 
@@ -3126,11 +3121,8 @@ footer.site-footer {
     max-width: 220px;
   }
 
-  .mag-feature-actions {
-    width: 100%;
-  }
-
-  .mag-sala-intro {
+  .mag-sala-intro,
+  #view-talleres .taller-detail-panel {
     padding: var(--s-5);
   }
 
@@ -3177,8 +3169,7 @@ footer.site-footer {
     min-height: 380px;
   }
 
-  .preview-photos-viewport,
-  #preview-photos-box .preview-auto-viewport {
+  .preview-photos-viewport {
     min-height: 240px;
     max-height: 420px;
   }
@@ -3197,10 +3188,6 @@ footer.site-footer {
     bottom: 16px;
   }
 
-  #view-talleres .taller-detail-panel {
-    padding: var(--s-5);
-  }
-
   .studio-slide {
     padding: var(--s-5) var(--s-5) 56px;
   }
@@ -3209,6 +3196,7 @@ footer.site-footer {
     left: var(--s-5);
   }
 
+  .mag-feature-actions,
   .book-actions .btn,
   .mag-feature-copy .btn,
   .mag-taller-body .btn,
@@ -3238,15 +3226,39 @@ footer.site-footer {
   }
 }
 
-@media (max-width: 340px) {
-  .mag-books-page {
-    grid-template-columns: 1fr;
+@media (max-width: 480px) {
+  header.site-header {
+    padding: 26px 0 14px;
+  }
+
+  .logo-container {
+    width: 86px;
+    height: 86px;
+  }
+
+  .brand-title {
+    font-size: clamp(1.2rem, 5.4vw, 1.55rem);
+    letter-spacing: 0.1em;
+    margin-right: -0.1em;
+  }
+
+  .brand-subtitle {
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
   }
 }
 
-@media (max-width: 420px) {
+@media (max-width: 360px) {
   .brand-title {
-    font-size: 1.1rem;
+    font-size: clamp(1.05rem, 5.2vw, 1.25rem);
+    letter-spacing: 0.08em;
+    margin-right: -0.08em;
+  }
+}
+
+@media (max-width: 340px) {
+  .mag-books-page {
+    grid-template-columns: 1fr;
   }
 }
 
