@@ -1,8 +1,29 @@
-    document.getElementById('year').textContent = new Date().getFullYear();
+    const yearEl = document.getElementById('year');
+    if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-    if (typeof pdfjsLib !== 'undefined') {
-      pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    const PDF_WORKER_URL = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    let pdfWorkerConfigured = false;
+
+    function configurarPdfWorker() {
+      if (!pdfWorkerConfigured && typeof pdfjsLib !== 'undefined') {
+        pdfjsLib.GlobalWorkerOptions.workerSrc = PDF_WORKER_URL;
+        pdfWorkerConfigured = true;
+      }
     }
+
+    async function asegurarPdfJs(timeoutMs = 6000) {
+      configurarPdfWorker();
+      if (typeof pdfjsLib !== 'undefined') return pdfjsLib;
+
+      const inicio = Date.now();
+      while (typeof pdfjsLib === 'undefined' && Date.now() - inicio < timeoutMs) {
+        await new Promise(resolve => setTimeout(resolve, 60));
+      }
+      configurarPdfWorker();
+      return typeof pdfjsLib !== 'undefined' ? pdfjsLib : null;
+    }
+
+    configurarPdfWorker();
 
     const SUPABASE_URL = 'https://xuiomosfnutsxrqjvszy.supabase.co';
     const SUPABASE_ANON_KEY = 'sb_publishable_GOx8Ejp0p50ZZJGL0CqO9w_nllW8cbk';
@@ -10,6 +31,58 @@
     let supabaseClient = null;
     if (typeof supabase !== 'undefined') {
       supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    }
+
+    /* =====================================================================
+       CACHÉ INSTANTÁNEO EN LOCALSTORAGE (PATRÓN STALE-WHILE-REVALIDATE)
+       ===================================================================== */
+    const CACHE_PREFIX = 'cartapecora_v3_swr_';
+    const CACHE_KEYS = {
+      preview: `${CACHE_PREFIX}preview`,
+      libros: `${CACHE_PREFIX}libros`,
+      autores: `${CACHE_PREFIX}autores`,
+      talleres: `${CACHE_PREFIX}talleres_raw`,
+      edicion: `${CACHE_PREFIX}edicion`,
+      edicionContenido: `${CACHE_PREFIX}edicion_contenido`
+    };
+    const cacheSignatures = {};
+    const preloadedImages = new Set();
+
+    function leerCacheLocal(clave) {
+      try {
+        const raw = window.localStorage.getItem(clave);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (!parsed || !Array.isArray(parsed.data)) return null;
+        cacheSignatures[clave] = JSON.stringify(parsed.data);
+        return parsed.data;
+      } catch (_) {
+        return null;
+      }
+    }
+
+    function guardarCacheLocal(clave, data) {
+      try {
+        const firma = JSON.stringify(data);
+        const cambio = cacheSignatures[clave] !== firma;
+        cacheSignatures[clave] = firma;
+        window.localStorage.setItem(clave, JSON.stringify({
+          ts: Date.now(),
+          data
+        }));
+        return cambio;
+      } catch (_) {
+        return true;
+      }
+    }
+
+    function precargarImagenPrioritaria(url) {
+      if (!url || url.startsWith('data:') || preloadedImages.has(url)) return;
+      preloadedImages.add(url);
+      const img = new Image();
+      if ('fetchPriority' in img) img.fetchPriority = 'high';
+      img.decoding = 'async';
+      img.src = url;
     }
 
     let currentTallerIndex = 0;
@@ -51,6 +124,11 @@
     let magSalaTimer = null;
     let magBooksPageIdx = 0;
     let magBooksTimer = null;
+    let previewPintadoEnPortada = false;
+    let librosPintadosEnPortada = false;
+    let autoresPintadosEnPortada = false;
+    let talleresPintadosEnPortada = false;
+    let salaPortadasPintadas = false;
 
     function irAInicio() {
       document.body.classList.add('is-home');
@@ -221,11 +299,13 @@
     /* =====================================================================
        PORTADA MAGAZINE (RENDERIZADO DINÁMICO DESDE SUPABASE)
        ===================================================================== */
-    function renderPortadaMagazine() {
+    function renderPortadaMagazine(bloque = 'all') {
       const fallbackCover = `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/200/svg" width="220" height="330" viewBox="0 0 220 330"><rect width="100%" height="100%" fill="%23d8d3cd"/></svg>`;
 
       /* 1. Bloque principal: carrusel automático de lanzamientos activos en Preview */
-      if (previewItems && previewItems.length > 0) {
+      if ((bloque === 'all' || bloque === 'preview') && previewItems && previewItems.length > 0) {
+        previewPintadoEnPortada = true;
+        precargarImagenPrioritaria(obtenerUrlArchivoPreview(previewItems[0].portada_url, ''));
         const pintarSlidePortada = (idx) => {
           magPreviewIdx = (idx + previewItems.length) % previewItems.length;
           const lead = previewItems[magPreviewIdx];
@@ -289,8 +369,9 @@
         }
       }
 
-      /* 2. Lista lateral (3 obras) + Franja de 4 portadas */
-      if (librosData && librosData.length > 0) {
+      /* 2. Lista lateral (En sala de lectura) + Franja de 4 portadas */
+      if ((bloque === 'all' || bloque === 'libros') && librosData && librosData.length > 0) {
+        librosPintadosEnPortada = true;
         const recentList = document.getElementById('mag-recent-list');
         if (recentList) {
           recentList.innerHTML = '';
@@ -369,7 +450,7 @@
               card.onclick = () => esPDFLegibleEnSala(libro) ? abrirEnSala(idLibro) : irASeccion('obras');
               card.innerHTML = `
                 <div class="mag-book-thumb">
-                  <img src="${obtenerUrlPortada(libro)}" alt="${libro.titulo || ''}" loading="lazy" onerror="this.onerror=null"; this.src='${fallbackCover}'>
+                  <img src="${obtenerUrlPortada(libro)}" alt="${libro.titulo || ''}" loading="lazy" onerror="this.onerror=null; this.src='${fallbackCover}'">
                 </div>
                 <h4>${libro.titulo || 'Sin título'}</h4>
                 <span>${libro.autor || ''}${libro.genero ? ' • ' + libro.genero : ''}</span>
@@ -400,7 +481,8 @@
       }    
 
       /* 3. Voces del archivo (3 autores destacados) */
-      if (autoresData && autoresData.length > 0) {
+      if ((bloque === 'all' || bloque === 'autores') && autoresData && autoresData.length > 0) {
+        autoresPintadosEnPortada = true;
         const authorsStack = document.getElementById('mag-authors-stack');
         const fallbackAvatar = `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/200/svg" width="64" height="64" viewBox="0 0 64 64"><rect width="100%" height="100%" fill="%23d8d3cd"/></svg>`;
         if (authorsStack) {
@@ -412,7 +494,7 @@
             const row = document.createElement('div');
             row.className = 'mag-author-row';
             row.innerHTML = `
-              <img class="mag-author-pic" src="${obtenerUrlFotoAutor(autor)}" alt="${autor.nombre || ''}" loading="lazy" onerror="this.onerror=null"; this.src='${fallbackAvatar}'>
+              <img class="mag-author-pic" src="${obtenerUrlFotoAutor(autor)}" alt="${autor.nombre || ''}" loading="lazy" onerror="this.onerror=null; this.src='${fallbackAvatar}'">
               <div class="mag-author-text">
                 <h4>${autor.nombre || ''}</h4>
                 <p>${extracto}</p>
@@ -424,7 +506,8 @@
       }
 
       /* 4. Taller destacado */
-      if (talleresData && talleresData.length > 0) {
+      if ((bloque === 'all' || bloque === 'talleres') && talleresData && talleresData.length > 0) {
+        talleresPintadosEnPortada = true;
         const tallerSlot = document.getElementById('mag-taller-slot');
         const taller = talleresData[0];
         if (tallerSlot && taller) {
@@ -572,8 +655,14 @@
 
       statusMsg.textContent = 'Cargando primeras páginas...';
 
+      const pdfjs = await asegurarPdfJs();
+      if (!pdfjs) {
+        statusMsg.textContent = 'No se pudo iniciar el visor de muestra en este momento.';
+        return;
+      }
+
       try {
-        const loadingTask = pdfjsLib.getDocument(urlPdf);
+        const loadingTask = pdfjs.getDocument(urlPdf);
         previewPdfDoc = await loadingTask.promise;
         previewTotalPages = previewPdfDoc.numPages;
         document.getElementById('preview-page-total').textContent = previewTotalPages;
@@ -795,6 +884,29 @@
       });
     }
 
+    function actualizarOtrosLibrosPreview() {
+      if (!previewItems || previewItems.length === 0) return;
+      const item = previewItems[previewActiveIdx];
+      if (!item) return;
+
+      const librosDelAutor = (librosData || []).filter(l =>
+        (l.autor || '').toLowerCase().trim() === (item.autor || '').toLowerCase().trim() &&
+        (l.titulo || '').toLowerCase().trim() !== (item.titulo || '').toLowerCase().trim()
+      ).map(l => ({
+        titulo: l.titulo || '',
+        portada: obtenerUrlPortada(l)
+      }));
+
+      const extrasRaw = (item.otros_libros || '').split(',').map(s => s.trim()).filter(Boolean);
+      extrasRaw.forEach(archivo => {
+        librosDelAutor.push({
+          titulo: '',
+          portada: obtenerUrlArchivoPreview(archivo, '')
+        });
+      });
+      renderPreviewOtrosLibros(librosDelAutor);
+    }
+
     async function loadPreviewItems() {
       const fallbackDemo = [
         {
@@ -812,11 +924,14 @@
       ];
 
       if (!supabaseClient) {
-        previewItems = fallbackDemo;
-        renderPortadaMagazine();
+        if (!previewItems || previewItems.length === 0) {
+          previewItems = fallbackDemo;
+          renderPortadaMagazine('preview');
+        }
         return;
       }
 
+      let cambio = false;
       try {
         const { data, error } = await supabaseClient
           .from('primeras_paginas')
@@ -826,19 +941,26 @@
 
         if (!error && data && data.length > 0) {
           previewItems = data;
-        } else {
+          cambio = guardarCacheLocal(CACHE_KEYS.preview, previewItems);
+        } else if (!previewItems || previewItems.length === 0) {
           previewItems = fallbackDemo;
+          cambio = true;
         }
       } catch (err) {
         console.error('Error cargando Preview:', err.message);
-        previewItems = fallbackDemo;
+        if (!previewItems || previewItems.length === 0) {
+          previewItems = fallbackDemo;
+          cambio = true;
+        }
       }
 
-      renderPortadaMagazine();
+      if (cambio || !previewPintadoEnPortada) {
+        renderPortadaMagazine('preview');
+      }
 
-      if (document.getElementById('view-preview').classList.contains('active-view')) {
+      if (document.getElementById('view-preview').classList.contains('active-view') && (cambio || !previewPdfDoc)) {
         renderPreviewTabs();
-        seleccionarPreviewItem(0);
+        seleccionarPreviewItem(previewActiveIdx < previewItems.length ? previewActiveIdx : 0);
       }
     }
 
@@ -853,7 +975,7 @@
       }
     }
 
-    function inicializarSalaDeLectura() {
+    function prepararPortadasSala() {
       salaLibrosLegibles = (librosData || []).filter(esPDFLegibleEnSala);
       const listEl = document.getElementById('sala-book-list');
       if (!listEl) return;
@@ -861,6 +983,7 @@
       listEl.innerHTML = '';
 
       if (salaLibrosLegibles.length === 0) {
+        salaPortadasPintadas = false;
         listEl.innerHTML = '<p style="font-size: 0.85rem; color: var(--text-muted); padding: 8px;">Cargando portadas...</p>';
         return;
       }
@@ -881,7 +1004,7 @@
         const img = document.createElement('img');
         img.src = portada;
         img.alt = titulo;
-        img.loading = 'lazy';
+        img.loading = idx < 4 ? 'eager' : 'lazy';
         img.onerror = function() {
           this.onerror = null;
           this.src = fallbackSVG;
@@ -890,6 +1013,16 @@
         btn.appendChild(img);
         listEl.appendChild(btn);
       });
+
+      salaPortadasPintadas = true;
+    }
+
+    function inicializarSalaDeLectura(forzarPortadas = false) {
+      if (forzarPortadas || !salaPortadasPintadas) {
+        prepararPortadasSala();
+      } else {
+        salaLibrosLegibles = (librosData || []).filter(esPDFLegibleEnSala);
+      }
 
       if (!salaLibroActual && salaLibrosLegibles.length > 0) {
         cargarLibroEnSala(0);
@@ -938,13 +1071,14 @@
 
       const urlPdf = obtenerUrlPDF(libro);
 
-      if (typeof pdfjsLib === 'undefined') {
+      const pdfjs = await asegurarPdfJs();
+      if (!pdfjs) {
         statusMsg.textContent = 'No se pudo iniciar el lector integrado. Puedes descargar el archivo directamente.';
         return;
       }
 
       try {
-        const loadingTask = pdfjsLib.getDocument(urlPdf);
+        const loadingTask = pdfjs.getDocument(urlPdf);
         pdfDocInstance = await loadingTask.promise;
         pdfTotalPages = pdfDocInstance.numPages;
 
@@ -1083,7 +1217,7 @@
         card.className = 'obra-card-item';
         card.innerHTML = `
           <div class="cover-wrapper">
-            <img src="${url_portada}" alt="Portada" loading="lazy" onerror="this.onerror=null"; this.src='${fallbackSVG}'>
+            <img src="${url_portada}" alt="Portada" loading="lazy" onerror="this.onerror=null; this.src='${fallbackSVG}'">
           </div>
           <div class="book-info">
             <h3 class="book-title">${titulo}</h3>
@@ -1139,7 +1273,7 @@
         card.className = 'obra-card-item';
         card.innerHTML = `
           <div class="author-avatar-wrapper">
-            <img src="${urlFoto}" alt="Foto" loading="lazy" onerror="this.onerror=null"; this.src='${fallbackSVG}'>
+            <img src="${urlFoto}" alt="Foto" loading="lazy" onerror="this.onerror=null; this.src='${fallbackSVG}'">
           </div>
           <div class="book-info">
             <h3 class="book-title" style="font-size: 1.3rem; cursor: default;">${nombre}</h3>
@@ -1223,7 +1357,7 @@
             <button class="btn" style="margin-top: 6px;" onclick="abrirContacto()">${s.boton_texto || 'Consultar'}</button>
           </div>
           <div class="studio-slide-visual">
-            <img src="${imgUrl}" alt="${s.titulo || 'Estudio Editorial'}" loading="lazy" onerror="this.onerror=null"; this.src='${fallbackSlideSVG}'>
+            <img src="${imgUrl}" alt="${s.titulo || 'Estudio Editorial'}" loading="lazy" onerror="this.onerror=null; this.src='${fallbackSlideSVG}'">
           </div>
         `;
         slidesTrack.appendChild(slideEl);
@@ -1243,7 +1377,7 @@
         card.className = `studio-alt-card ${i % 2 === 1 ? 'reverse' : ''}`;
         card.innerHTML = `
           <div class="studio-alt-media">
-            <img src="${imgUrl}" alt="${b.titulo || ''}" loading="lazy" onerror="this.onerror=null"; this.src='${fallbackBlockSVG}'>
+            <img src="${imgUrl}" alt="${b.titulo || ''}" loading="lazy" onerror="this.onerror=null; this.src='${fallbackBlockSVG}'">
           </div>
           <div class="studio-alt-body">
             ${b.etiqueta ? `<span class="studio-kicker">${b.etiqueta}</span>` : ''}
@@ -1311,7 +1445,7 @@
         card.className = 'edicion-case-card';
         card.innerHTML = `
           <div class="edicion-cover">
-            <img src="${urlPortada}" alt="Portada ${titulo}" loading="lazy" onerror="this.onerror=null"; this.src='${fallbackSVG}'>
+            <img src="${urlPortada}" alt="Portada ${titulo}" loading="lazy" onerror="this.onerror=null; this.src='${fallbackSVG}'">
           </div>
           <div class="edicion-details">
             <h3 class="book-title" style="font-size: 1.35rem;">${titulo}</h3>
@@ -1428,6 +1562,65 @@
       `;
     }
 
+    function aplicarTalleresData(talleres) {
+      if (!talleres || talleres.length === 0) return;
+
+      const generalTaller = talleres.find(t => (t.titulo || '').toLowerCase().includes('reseña') || t.id === 1) || talleres[0];
+      if (generalTaller && generalTaller.resena) {
+        document.getElementById('taller-resena-general').innerHTML = `<div>${generalTaller.resena}</div>`;
+      }
+
+      const listaTalleres = talleres.filter(t => t !== generalTaller && t.id !== generalTaller.id && !(t.titulo || '').toLowerCase().includes('reseña'));
+      talleresData = listaTalleres;
+      totalTalleresSlides = listaTalleres.length;
+
+      const track = document.getElementById('talleres-slider-track');
+      const dotsContainer = document.getElementById('talleres-slider-dots');
+      track.innerHTML = '';
+      dotsContainer.innerHTML = '';
+
+      if (totalTalleresSlides === 0) {
+        document.getElementById('taller-detail-panel').innerHTML = '<p style="color: var(--text-muted);">No hay talleres específicos registrados.</p>';
+        return;
+      }
+
+      const fallbackSVG = `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/200/svg" width="1140" height="540" viewBox="0 0 1140 540"><rect width="100%" height="100%" fill="%232B231D"/></svg>`;
+
+      listaTalleres.forEach((taller, idx) => {
+        const imgUrl = obtenerUrlFotoTaller(taller);
+        const slide = document.createElement('div');
+        slide.className = 'taller-hero-slide';
+        slide.onclick = () => {
+          clearInterval(talleresAutoTimer);
+          seleccionarTaller(idx, true);
+        };
+
+        slide.innerHTML = `
+          <img src="${imgUrl}" alt="${taller.titulo || 'Taller'}" loading="lazy" onerror="this.onerror=null; this.src='${fallbackSVG}'">
+          <div class="taller-hero-caption">
+            <span class="taller-hero-badge">Taller Virtual • ${idx + 1} de ${totalTalleresSlides}</span>
+            <h2>${taller.titulo || 'Taller sin título'}</h2>
+            ${taller.subtitulo ? `<p>${taller.subtitulo}</p>` : ''}
+            <span class="taller-hero-cta">Presiona para ver el programa completo ↓</span>
+          </div>
+        `;
+        track.appendChild(slide);
+
+        const dot = document.createElement('div');
+        dot.className = `dot ${idx === 0 ? 'active' : ''}`;
+        dot.addEventListener('click', (e) => {
+          e.stopPropagation();
+          clearInterval(talleresAutoTimer);
+          seleccionarTaller(idx, true);
+        });
+        dotsContainer.appendChild(dot);
+      });
+
+      seleccionarTaller(0, false);
+      iniciarAutoSlideTalleres();
+      renderPortadaMagazine('talleres');
+    }
+
     async function loadTalleres() {
       if (!supabaseClient) return;
       try {
@@ -1435,60 +1628,10 @@
         if (error) throw error;
         if (!talleres || talleres.length === 0) return;
 
-        const generalTaller = talleres.find(t => (t.titulo || '').toLowerCase().includes('reseña') || t.id === 1) || talleres[0];
-        if (generalTaller && generalTaller.resena) {
-          document.getElementById('taller-resena-general').innerHTML = `<div>${generalTaller.resena}</div>`;
+        const cambio = guardarCacheLocal(CACHE_KEYS.talleres, talleres);
+        if (cambio || !talleresPintadosEnPortada) {
+          aplicarTalleresData(talleres);
         }
-
-        const listaTalleres = talleres.filter(t => t !== generalTaller && t.id !== generalTaller.id && !(t.titulo || '').toLowerCase().includes('reseña'));
-        talleresData = listaTalleres;
-        totalTalleresSlides = listaTalleres.length;
-
-        const track = document.getElementById('talleres-slider-track');
-        const dotsContainer = document.getElementById('talleres-slider-dots');
-        track.innerHTML = '';
-        dotsContainer.innerHTML = '';
-
-        if (totalTalleresSlides === 0) {
-          document.getElementById('taller-detail-panel').innerHTML = '<p style="color: var(--text-muted);">No hay talleres específicos registrados.</p>';
-          return;
-        }
-
-        const fallbackSVG = `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/200/svg" width="1140" height="540" viewBox="0 0 1140 540"><rect width="100%" height="100%" fill="%232B231D"/></svg>`;
-
-        listaTalleres.forEach((taller, idx) => {
-          const imgUrl = obtenerUrlFotoTaller(taller);
-          const slide = document.createElement('div');
-          slide.className = 'taller-hero-slide';
-          slide.onclick = () => {
-            clearInterval(talleresAutoTimer);
-            seleccionarTaller(idx, true);
-          };
-
-          slide.innerHTML = `
-            <img src="${imgUrl}" alt="${taller.titulo || 'Taller'}" loading="lazy" onerror="this.onerror=null"; this.src='${fallbackSVG}'>
-            <div class="taller-hero-caption">
-              <span class="taller-hero-badge">Taller Virtual • ${idx + 1} de ${totalTalleresSlides}</span>
-              <h2>${taller.titulo || 'Taller sin título'}</h2>
-              ${taller.subtitulo ? `<p>${taller.subtitulo}</p>` : ''}
-              <span class="taller-hero-cta">Presiona para ver el programa completo ↓</span>
-            </div>
-          `;
-          track.appendChild(slide);
-
-          const dot = document.createElement('div');
-          dot.className = `dot ${idx === 0 ? 'active' : ''}`;
-          dot.addEventListener('click', (e) => {
-            e.stopPropagation();
-            clearInterval(talleresAutoTimer);
-            seleccionarTaller(idx, true);
-          });
-          dotsContainer.appendChild(dot);
-        });
-
-        seleccionarTaller(0, false);
-        iniciarAutoSlideTalleres();
-        renderPortadaMagazine();
       } catch (err) {
         console.error('Error cargando talleres:', err.message);
       }
@@ -1500,16 +1643,22 @@
         let { data: libros, error } = await supabaseClient.from('libros').select('*');
         if (error) throw error;
         librosData = libros || [];
-        renderPortadaMagazine();
-        
-        if (document.getElementById('view-obras').classList.contains('active-view')) {
+        const cambio = guardarCacheLocal(CACHE_KEYS.libros, librosData);
+
+        if (cambio || !librosPintadosEnPortada) {
+          renderPortadaMagazine('libros');
+        }
+        if (cambio || !salaPortadasPintadas) {
+          prepararPortadasSala();
+        }
+        if (document.getElementById('view-obras').classList.contains('active-view') && cambio) {
           renderGridObras(librosData);
         }
-        if (document.getElementById('view-sala').classList.contains('active-view')) {
-          inicializarSalaDeLectura();
+        if (document.getElementById('view-sala').classList.contains('active-view') && (cambio || !salaLibroActual)) {
+          inicializarSalaDeLectura(cambio);
         }
-        if (document.getElementById('view-preview').classList.contains('active-view') && previewItems.length > 0) {
-          seleccionarPreviewItem(previewActiveIdx);
+        if (document.getElementById('view-preview').classList.contains('active-view') && previewItems.length > 0 && cambio) {
+          actualizarOtrosLibrosPreview();
         }
       } catch (err) {
         console.error('Error cargando libros:', err.message);
@@ -1522,8 +1671,11 @@
         let { data: autores, error } = await supabaseClient.from('autores').select('*');
         if (!error) {
           autoresData = autores || [];
-          renderPortadaMagazine();
-          if (document.getElementById('view-autores').classList.contains('active-view')) {
+          const cambio = guardarCacheLocal(CACHE_KEYS.autores, autoresData);
+          if (cambio || !autoresPintadosEnPortada) {
+            renderPortadaMagazine('autores');
+          }
+          if (document.getElementById('view-autores').classList.contains('active-view') && cambio) {
             renderGridAutores(autoresData);
           }
         }
@@ -1539,33 +1691,67 @@
           supabaseClient.from('edicion').select('*'),
           supabaseClient.from('edicion_contenido').select('*').order('orden', { ascending: true })
         ]);
-        edicionData = (!resProyectos.error && resProyectos.data) ? resProyectos.data : [];
+        const proyectos = (!resProyectos.error && resProyectos.data) ? resProyectos.data : [];
         const contenido = (!resContenido.error && resContenido.data) ? resContenido.data : [];
-        renderStudioContenido(contenido);
-        renderGridEdicion(edicionData);
+
+        edicionData = proyectos;
+        const cambioProyectos = guardarCacheLocal(CACHE_KEYS.edicion, proyectos);
+        const cambioContenido = guardarCacheLocal(CACHE_KEYS.edicionContenido, contenido);
+
+        if (cambioContenido) renderStudioContenido(contenido);
+        if (cambioProyectos) renderGridEdicion(edicionData);
       } catch (err) {
         console.error('Error cargando Estudio Editorial:', err.message);
-        renderStudioContenido([]);
-        renderGridEdicion([]);
+        if (edicionData.length === 0) {
+          renderStudioContenido([]);
+          renderGridEdicion([]);
+        }
       }
     }
 
-    async function registrarVisita() {
-      try {
-        const response = await fetch('https://api.countapi.xyz/hit/tallertexto-lacartapecora/visitas');
-        const data = await response.json();
-        document.getElementById('visitas-counter').textContent = data.value.toLocaleString();
-      } catch (e) {
-        document.getElementById('visitas-counter').parentElement.style.display = 'none';
+    function registrarVisita() {
+      const visitasEl = document.getElementById('visitas-counter');
+      if (visitasEl && visitasEl.parentElement) {
+        visitasEl.parentElement.style.display = 'none';
       }
     }
 
-    loadBooks();
-    loadAuthors();
-    loadPreviewItems();
-    loadTalleres();
-    loadEdicion();
-    registrarVisita();
+    function hidratarDesdeCacheLocal() {
+      const cachedPreview = leerCacheLocal(CACHE_KEYS.preview);
+      if (cachedPreview && cachedPreview.length > 0) {
+        previewItems = cachedPreview;
+        renderPortadaMagazine('preview');
+      }
+
+      const cachedLibros = leerCacheLocal(CACHE_KEYS.libros);
+      if (cachedLibros && cachedLibros.length > 0) {
+        librosData = cachedLibros;
+        renderPortadaMagazine('libros');
+        prepararPortadasSala();
+      }
+
+      const cachedAutores = leerCacheLocal(CACHE_KEYS.autores);
+      if (cachedAutores && cachedAutores.length > 0) {
+        autoresData = cachedAutores;
+        renderPortadaMagazine('autores');
+      }
+
+      const cachedTalleres = leerCacheLocal(CACHE_KEYS.talleres);
+      if (cachedTalleres && cachedTalleres.length > 0) {
+        aplicarTalleresData(cachedTalleres);
+      }
+
+      const cachedEdicionContenido = leerCacheLocal(CACHE_KEYS.edicionContenido);
+      if (cachedEdicionContenido) {
+        renderStudioContenido(cachedEdicionContenido);
+      }
+
+      const cachedEdicion = leerCacheLocal(CACHE_KEYS.edicion);
+      if (cachedEdicion) {
+        edicionData = cachedEdicion;
+        renderGridEdicion(edicionData);
+      }
+    }
 
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') cerrarContacto();
@@ -1583,7 +1769,9 @@
     irASeccion = function(seccion) {
       irASeccionOriginal(seccion);
       if (window.location.hash !== `#${seccion}`) {
-        history.pushState(null, '', `#${seccion}`);
+        try {
+          history.pushState(null, '', `#${seccion}`);
+        } catch (_) {}
       }
     };
 
@@ -1591,7 +1779,9 @@
     irAInicio = function() {
       irAInicioOriginal();
       if (window.location.hash) {
-        history.pushState(null, '', window.location.pathname);
+        try {
+          history.pushState(null, '', window.location.pathname);
+        } catch (_) {}
       }
     };
 
@@ -1605,5 +1795,16 @@
       }
     }
 
+    /* 1. Pintado instantáneo desde localStorage (cero latencia) */
+    hidratarDesdeCacheLocal();
+    cargarSeccionDesdeURL();
+    registrarVisita();
+
+    /* 2. Revalidación paralela inmediata contra Supabase (prioridad: Preview y Sala/Libros) */
+    loadPreviewItems();
+    loadBooks();
+    loadAuthors();
+    loadTalleres();
+    loadEdicion();
+
     window.addEventListener('popstate', cargarSeccionDesdeURL);
-    window.addEventListener('DOMContentLoaded', cargarSeccionDesdeURL);
