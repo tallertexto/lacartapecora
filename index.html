@@ -19,19 +19,29 @@
   <meta property="og:url" content="https://www.lacartapecora.org/" />
   <meta name="twitter:card" content="summary_large_image" />
 
-  <!-- Tipografía editorial (design-taste-frontend): Newsreader + Hanken Grotesk -->
+  <!-- Prioridad de red: Supabase y Google Fonts -->
+  <link rel="preconnect" href="https://xuiomosfnutsxrqjvszy.supabase.co" crossorigin />
+  <link rel="dns-prefetch" href="https://xuiomosfnutsxrqjvszy.supabase.co" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&family=Hanken+Grotesk:wght@400..600&display=swap" rel="stylesheet" />
+
+  <!-- Tipografía editorial: Fraunces (marca original) + Newsreader + Hanken Grotesk -->
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,SOFT,WONK,wght@9..144,100,1,280&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&family=Hanken+Grotesk:wght@400..600&display=swap" rel="stylesheet" />
 
   <!-- Hoja de estilos editorial -->
   <link rel="stylesheet" href="estilos.css" />
 
-  <!-- SDK de Supabase desde CDN -->
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <!-- Precarga inmediata de lógica principal (ejecución tras Supabase, sin esperar a PDF.js) -->
+  <link rel="preload" href="app.js" as="script" />
 
-  <!-- PDF.js (Mozilla) para renderizado editorial de PDF en navegador y móvil -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <!-- SDK de Supabase desde CDN -->
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <!-- Lógica principal con caché localStorage (stale-while-revalidate) -->
+  <script defer src="app.js"></script>
+
+  <!-- PDF.js (Mozilla) diferido para no bloquear el primer pintado ni Supabase -->
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 </head>
 <body>
   <!-- deal: kind service | palette limewash-ochre (#f4efe5 / #ece5d8 / #29251e / #8c6418) | type newsreader (Newsreader + Hanken Grotesk) | radius sharp | buttons solid -->
@@ -43,13 +53,15 @@
       <div class="header-layout">
         <div class="brand-group">
           <button type="button" class="logo-container" onclick="irAInicio()" title="Volver al inicio" aria-label="Volver al inicio de La Cartapecora.org">
-            <img src="../Logo_200_02.png" alt="Emblema de La Cartapecora" onerror="this.style.display='none'" />
+            <img src="../Logo_200_02.png" alt="Emblema de La Cartapecora" width="110" height="110" fetchpriority="high" loading="eager" onerror="this.style.display='none'" />
           </button>
 
-          <button type="button" class="brand-identity" onclick="irAInicio()">
-            <span class="brand-title">La Cartapecora.org</span>
-            <span class="brand-subtitle">Archivo Literario Digital &amp; Depósito Cultural Regional</span>
-          </button>
+          <div class="brand-identity">
+            <h1 class="brand-title">
+              <a href="#inicio" class="brand-title-link" onclick="event.preventDefault(); irAInicio();">LA CARTAPECORA.ORG</a>
+            </h1>
+            <p class="brand-subtitle">Archivo Literario Digital &amp; Depósito Cultural Regional</p>
+          </div>
         </div>
 
         <button
@@ -84,9 +96,9 @@
 
         <!-- CABECERA EDITORIAL -->
         <section class="editorial-masthead" data-enter aria-labelledby="masthead-heading">
-          <h1 class="editorial-masthead-title" id="masthead-heading">
+          <h2 class="editorial-masthead-title" id="masthead-heading">
             Archivo literario digital &amp; <em>depósito cultural regional</em>
-          </h1>
+          </h2>
           <div class="editorial-masthead-meta">
             <p class="editorial-masthead-lead">
               Plataforma de libre acceso para la preservación de obras, lectura en sala en PDF, adelantos editoriales y talleres de escritura.
@@ -111,7 +123,7 @@
 
           <article class="mag-feature-box" id="mag-feature-box">
             <div class="mag-feature-cover">
-              <img id="mag-feature-img" src="" alt="Portada destacada" />
+              <img id="mag-feature-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='330' viewBox='0 0 220 330'%3E%3Crect width='100%25' height='100%25' fill='%232d2922'/%3E%3C/svg%3E" alt="Portada destacada" fetchpriority="high" loading="eager" />
             </div>
             <div class="mag-feature-copy">
               <span class="mag-feature-eyebrow">Adelanto destacado en portada</span>
@@ -303,7 +315,7 @@
         <!-- 1. Hero de lanzamiento -->
         <article class="preview-hero-card">
           <div class="preview-hero-cover">
-            <img id="preview-cover-img" src="" alt="Portada de lanzamiento" />
+            <img id="preview-cover-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='270' height='405' viewBox='0 0 270 405'%3E%3Crect width='100%25' height='100%25' fill='%232d2922'/%3E%3C/svg%3E" alt="Portada de lanzamiento" fetchpriority="high" loading="eager" />
           </div>
           <div class="preview-hero-copy">
             <span class="preview-kicker"><em>Preview</em> · Adelanto editorial</span>
@@ -515,9 +527,9 @@
           <a href="https://patreon.com/AugustoAnibalToledo?utm_medium=unknown&amp;utm_source=join_link&amp;utm_campaign=creatorshare_creator&amp;utm_content=copyLink" target="_blank" rel="noopener noreferrer" class="btn">
             Apoyar el archivo en Patreon
           </a>
-          <div class="footer-visits">
+          <div class="footer-visits" style="display: none;">
             <span>Visitas:</span>
-            <span id="visitas-counter">Cargando...</span>
+            <span id="visitas-counter">—</span>
           </div>
         </div>
       </div>
@@ -556,7 +568,16 @@
     </div>
   </div>
 
-  <script src="app.js"></script>
-  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "50f1b9654bc54d70981b404715b7f114"}'></script><!-- End Cloudflare Web Analytics -->
+  <!-- Cloudflare Web Analytics (solo activo en dominio de producción para evitar errores CORS en local) -->
+  <script>
+    if (/^(www\.)?lacartapecora\.org$/i.test(window.location.hostname)) {
+      const cf = document.createElement('script');
+      cf.defer = true;
+      cf.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+      cf.setAttribute('data-cf-beacon', '{"token": "50f1b9654bc54d70981b404715b7f114"}');
+      document.body.appendChild(cf);
+    }
+  </script>
+  <!-- End Cloudflare Web Analytics -->
 </body>
 </html>
