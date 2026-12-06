@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 
   <!-- METADATOS SEO, TIPO Y SOCIALES -->
-  <title>La Cartapecora.org — Archivo Literario Virtual y Estudio Editorial</title>
+  <title>LACARTAPECORA.ORG — Archivo Literario Virtual y Estudio Editorial</title>
   <meta name="description" content="Plataforma digital de referencia en Tacna para la preservación, lectura en sala y edición de obras literarias, poesía y publicaciones académicas." />
   <meta name="page-type" content="service" />
   <meta name="site-kind" content="other" />
@@ -13,7 +13,7 @@
   <link rel="canonical" href="https://www.lacartapecora.org/" />
   <link rel="icon" href="../Logo_200_02.png" type="image/png" />
 
-  <meta property="og:title" content="La Cartapecora.org — Archivo Literario Virtual y Estudio Editorial" />
+  <meta property="og:title" content="L A C A R T A P E C O R A . O R G — Archivo Literario Virtual y Estudio Editorial" />
   <meta property="og:description" content="Explora el archivo de poesía, la sala de lectura y los proyectos editoriales bajo nuestro sello." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://www.lacartapecora.org/" />
@@ -25,8 +25,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 
-  <!-- Tipografía editorial: Fraunces (marca original) + Newsreader + Hanken Grotesk -->
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,SOFT,WONK,wght@9..144,100,1,280&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&family=Hanken+Grotesk:wght@400..600&display=swap" rel="stylesheet" />
+  <!-- Tipografía editorial (design-taste-frontend): Newsreader + Hanken Grotesk -->
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&family=Hanken+Grotesk:wght@400..600&display=swap" rel="stylesheet" />
 
   <!-- Hoja de estilos editorial -->
   <link rel="stylesheet" href="estilos.css" />
@@ -53,15 +53,13 @@
       <div class="header-layout">
         <div class="brand-group">
           <button type="button" class="logo-container" onclick="irAInicio()" title="Volver al inicio" aria-label="Volver al inicio de La Cartapecora.org">
-            <img src="../Logo_200_02.png" alt="Emblema de La Cartapecora" width="110" height="110" fetchpriority="high" loading="eager" onerror="this.style.display='none'" />
+            <img src="../Logo_200_02.png" alt="Emblema de La Cartapecora" width="44" height="44" fetchpriority="high" loading="eager" onerror="this.style.display='none'" />
           </button>
 
-          <div class="brand-identity">
-            <h1 class="brand-title">
-              <a href="#inicio" class="brand-title-link" onclick="event.preventDefault(); irAInicio();">LA CARTAPECORA.ORG</a>
-            </h1>
-            <p class="brand-subtitle">Archivo Literario Digital &amp; Depósito Cultural Regional</p>
-          </div>
+          <button type="button" class="brand-identity" onclick="irAInicio()">
+            <span class="brand-title">LACARTAPECORA.ORG</span>
+            <span class="brand-subtitle">Archivo literario digital &amp; Depósito cultural regional</span>
+          </button>
         </div>
 
         <button
@@ -96,9 +94,9 @@
 
         <!-- CABECERA EDITORIAL -->
         <section class="editorial-masthead" data-enter aria-labelledby="masthead-heading">
-          <h2 class="editorial-masthead-title" id="masthead-heading">
+          <h1 class="editorial-masthead-title" id="masthead-heading">
             Archivo literario digital &amp; <em>depósito cultural regional</em>
-          </h2>
+          </h1>
           <div class="editorial-masthead-meta">
             <p class="editorial-masthead-lead">
               Plataforma de libre acceso para la preservación de obras, lectura en sala en PDF, adelantos editoriales y talleres de escritura.
@@ -519,7 +517,7 @@
     <footer class="site-footer">
       <div class="footer-inner">
         <div class="footer-brand">
-          <span class="footer-brand-name">La Cartapecora.org</span>
+          <span class="footer-brand-name">Lacartapecora.org</span>
           <p class="footer-legal">© <span id="year"></span> AATC. Todos los derechos reservados.</p>
         </div>
 
