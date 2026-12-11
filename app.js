@@ -1623,7 +1623,7 @@ function renderGridEdicion(proyectos) {
 }
 
 /* =====================================================================
-   LÓGICA DE TALLERES (AUTO-SLIDER + ÍNDICE NUMERADO + FICHA COMPLETA)
+   LÓGICA DE TALLERES (AUTO-SLIDER + FLECHAS + FICHA COMPLETA)
    ===================================================================== */
 function obtenerUrlFotoTaller(taller) {
   const fallbackSVG = `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/200/svg" width="1140" height="540" viewBox="0 0 1140 540"><rect width="100%" height="100%" fill="%232B231D"/></svg>`;
@@ -1695,21 +1695,13 @@ function renderDetalleTaller(taller) {
     } catch (_) {}
   }
 
-  document.querySelectorAll('.taller-index-btn').forEach((btn, i) => {
-    const activo = i === pos;
-    btn.classList.toggle('active', activo);
-    btn.style.backgroundColor = activo ? 'var(--p-action)' : '';
-    btn.style.borderColor = activo ? 'var(--p-action)' : '';
-    btn.style.color = activo ? 'var(--p-action-ink)' : '';
-  });
-
   const titulo = taller.titulo || 'Taller sin título';
   const subtitulo = taller.subtitulo || '';
   const resenaCompleta = taller.resena || 'Sin descripción disponible.';
   const tieneProtocolo = ['2', '4'].includes(String(idTaller));
 
   panel.innerHTML = `
-    <span class="studio-kicker">Taller ${numeroOrden} · Programa seleccionado</span>
+    <span class="studio-kicker">Taller ${numeroOrden} de ${String(totalTalleresSlides).padStart(2, '0')} · Programa seleccionado</span>
     <h3 class="taller-slide-title">${titulo}</h3>
     ${subtitulo ? `<p class="taller-slide-subtitle">${subtitulo}</p>` : ''}
     <p class="taller-slide-desc">${resenaCompleta}</p>
@@ -1752,59 +1744,66 @@ function aplicarTalleresData(talleres) {
   track.innerHTML = '';
   dotsContainer.innerHTML = '';
 
+  const oldBar = document.getElementById('talleres-index-bar');
+  if (oldBar) oldBar.remove();
+
   if (totalTalleresSlides === 0) {
     document.getElementById('taller-detail-panel').innerHTML = '<p style="color: var(--text-muted);">No hay talleres específicos registrados.</p>';
     return;
   }
 
-  let indexBar = document.getElementById('talleres-index-bar');
-  if (!indexBar && showcase && showcase.parentNode) {
-    indexBar = document.createElement('div');
-    indexBar.id = 'talleres-index-bar';
-    indexBar.style.cssText = 'display:flex; flex-wrap:wrap; gap:8px; width:100%;';
-    showcase.parentNode.insertBefore(indexBar, showcase.nextSibling);
-  }
-  if (indexBar) indexBar.innerHTML = '';
-
   const fallbackSVG = `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/200/svg" width="1140" height="540" viewBox="0 0 1140 540"><rect width="100%" height="100%" fill="%232B231D"/></svg>`;
 
   listaTalleres.forEach((taller, idx) => {
-    const numeroOrden = String(idx + 1).padStart(2, '0');
     const imgUrl = obtenerUrlFotoTaller(taller);
     const slide = document.createElement('div');
     slide.className = 'taller-hero-slide';
+    slide.title = `${taller.titulo || 'Taller'} — Clic para fijar este programa`;
     slide.onclick = () => {
       seleccionarTaller(idx, true, true);
     };
 
     slide.innerHTML = `
       <img src="${imgUrl}" alt="${taller.titulo || 'Taller'}" loading="lazy" onerror="this.onerror=null; this.src='${fallbackSVG}'">
-      <div class="taller-hero-caption">
-        <span class="taller-hero-badge">Taller ${numeroOrden} de ${String(totalTalleresSlides).padStart(2, '0')}</span>
-        <h2>${taller.titulo || 'Taller sin título'}</h2>
-        ${taller.subtitulo ? `<p>${taller.subtitulo}</p>` : ''}
-        <span class="taller-hero-cta">Presiona para fijar este programa ↓</span>
-      </div>
     `;
     track.appendChild(slide);
 
     const dot = document.createElement('div');
     dot.className = `dot ${idx === 0 ? 'active' : ''}`;
+    dot.title = taller.titulo || `Taller ${idx + 1}`;
     dot.addEventListener('click', (e) => {
       e.stopPropagation();
-      seleccionarTaller(idx, true, true);
+      seleccionarTaller(idx, false, true);
     });
     dotsContainer.appendChild(dot);
-
-    if (indexBar) {
-      const idxBtn = document.createElement('button');
-      idxBtn.type = 'button';
-      idxBtn.className = `sala-ctrl-btn taller-index-btn ${idx === 0 ? 'active' : ''}`;
-      idxBtn.textContent = `${numeroOrden}. ${taller.titulo || 'Taller'}`;
-      idxBtn.onclick = () => seleccionarTaller(idx, true, true);
-      indexBar.appendChild(idxBtn);
-    }
   });
+
+  if (showcase && totalTalleresSlides > 1 && !document.getElementById('taller-nav-prev')) {
+    const btnPrev = document.createElement('button');
+    btnPrev.type = 'button';
+    btnPrev.id = 'taller-nav-prev';
+    btnPrev.className = 'taller-arrow-btn prev';
+    btnPrev.setAttribute('aria-label', 'Taller anterior');
+    btnPrev.textContent = '‹';
+    btnPrev.onclick = (e) => {
+      e.stopPropagation();
+      seleccionarTaller(currentTallerIndex - 1, false, true);
+    };
+
+    const btnNext = document.createElement('button');
+    btnNext.type = 'button';
+    btnNext.id = 'taller-nav-next';
+    btnNext.className = 'taller-arrow-btn next';
+    btnNext.setAttribute('aria-label', 'Taller siguiente');
+    btnNext.textContent = '›';
+    btnNext.onclick = (e) => {
+      e.stopPropagation();
+      seleccionarTaller(currentTallerIndex + 1, false, true);
+    };
+
+    showcase.appendChild(btnPrev);
+    showcase.appendChild(btnNext);
+  }
 
   let idxInicial = currentTallerIndex < listaTalleres.length ? currentTallerIndex : 0;
   let desdeEnlaceDirecto = false;
