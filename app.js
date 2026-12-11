@@ -176,6 +176,13 @@ function enfocarElementoCompartido(domId) {
   });
 }
 
+function obtenerIdTaller(taller, idxFallback = 0) {
+  if (taller && taller.id !== undefined && taller.id !== null && String(taller.id).trim() !== '') {
+    return String(taller.id).trim();
+  }
+  return String(idxFallback + 1);
+}
+
 function irAInicio() {
   document.body.classList.add('is-home');
   document.querySelectorAll('.page-view').forEach(view => view.classList.remove('active-view'));
@@ -211,7 +218,7 @@ function irASeccion(seccion) {
     document.getElementById('btn-talleres').classList.add('active');
     if (talleresData.length > 0) {
       if (pendingDeepLink.seccion === 'talleres' && pendingDeepLink.id) {
-        const foundIdx = talleresData.findIndex(t => String(t.id) === String(pendingDeepLink.id));
+        const foundIdx = talleresData.findIndex((t, i) => obtenerIdTaller(t, i) === String(pendingDeepLink.id));
         pendingDeepLink = { seccion: null, id: null };
         if (foundIdx >= 0) {
           seleccionarTaller(foundIdx, true, true);
@@ -1616,7 +1623,7 @@ function renderGridEdicion(proyectos) {
 }
 
 /* =====================================================================
-   LÓGICA DE TALLERES (AUTO-SLIDER + FICHA COMPLETA AL CLIC)
+   LÓGICA DE TALLERES (AUTO-SLIDER + ÍNDICE NUMERADO + FICHA COMPLETA)
    ===================================================================== */
 function obtenerUrlFotoTaller(taller) {
   const fallbackSVG = `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/200/svg" width="1140" height="540" viewBox="0 0 1140 540"><rect width="100%" height="100%" fill="%232B231D"/></svg>`;
@@ -1677,12 +1684,24 @@ function renderDetalleTaller(taller) {
   const panel = document.getElementById('taller-detail-panel');
   if (!panel || !taller) return;
 
-  const idTaller = taller.id || '';
+  const idxActual = talleresData.indexOf(taller);
+  const pos = idxActual >= 0 ? idxActual : currentTallerIndex;
+  const numeroOrden = String(pos + 1).padStart(2, '0');
+  const idTaller = obtenerIdTaller(taller, pos);
+
   if (document.getElementById('view-talleres').classList.contains('active-view') && idTaller) {
     try {
       history.replaceState(null, '', `${window.location.pathname}?seccion=talleres&id=${encodeURIComponent(idTaller)}`);
     } catch (_) {}
   }
+
+  document.querySelectorAll('.taller-index-btn').forEach((btn, i) => {
+    const activo = i === pos;
+    btn.classList.toggle('active', activo);
+    btn.style.backgroundColor = activo ? 'var(--p-action)' : '';
+    btn.style.borderColor = activo ? 'var(--p-action)' : '';
+    btn.style.color = activo ? 'var(--p-action-ink)' : '';
+  });
 
   const titulo = taller.titulo || 'Taller sin título';
   const subtitulo = taller.subtitulo || '';
@@ -1690,7 +1709,7 @@ function renderDetalleTaller(taller) {
   const tieneProtocolo = ['2', '4'].includes(String(idTaller));
 
   panel.innerHTML = `
-    <span class="studio-kicker">Programa seleccionado</span>
+    <span class="studio-kicker">Taller ${numeroOrden} · Programa seleccionado</span>
     <h3 class="taller-slide-title">${titulo}</h3>
     ${subtitulo ? `<p class="taller-slide-subtitle">${subtitulo}</p>` : ''}
     <p class="taller-slide-desc">${resenaCompleta}</p>
@@ -1718,7 +1737,7 @@ function renderDetalleTaller(taller) {
 function aplicarTalleresData(talleres) {
   if (!talleres || talleres.length === 0) return;
 
-  const generalTaller = talleres.find(t => (t.titulo || '').toLowerCase().includes('reseña') || t.id === 1) || talleres[0];
+  const generalTaller = talleres.find(t => (t.titulo || '').toLowerCase().includes('reseña') || Number(t.id) === 1) || talleres[0];
   if (generalTaller && generalTaller.resena) {
     document.getElementById('taller-resena-general').innerHTML = `<div>${generalTaller.resena}</div>`;
   }
@@ -1729,6 +1748,7 @@ function aplicarTalleresData(talleres) {
 
   const track = document.getElementById('talleres-slider-track');
   const dotsContainer = document.getElementById('talleres-slider-dots');
+  const showcase = document.getElementById('taller-auto-showcase');
   track.innerHTML = '';
   dotsContainer.innerHTML = '';
 
@@ -1737,9 +1757,19 @@ function aplicarTalleresData(talleres) {
     return;
   }
 
+  let indexBar = document.getElementById('talleres-index-bar');
+  if (!indexBar && showcase && showcase.parentNode) {
+    indexBar = document.createElement('div');
+    indexBar.id = 'talleres-index-bar';
+    indexBar.style.cssText = 'display:flex; flex-wrap:wrap; gap:8px; width:100%;';
+    showcase.parentNode.insertBefore(indexBar, showcase.nextSibling);
+  }
+  if (indexBar) indexBar.innerHTML = '';
+
   const fallbackSVG = `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/200/svg" width="1140" height="540" viewBox="0 0 1140 540"><rect width="100%" height="100%" fill="%232B231D"/></svg>`;
 
   listaTalleres.forEach((taller, idx) => {
+    const numeroOrden = String(idx + 1).padStart(2, '0');
     const imgUrl = obtenerUrlFotoTaller(taller);
     const slide = document.createElement('div');
     slide.className = 'taller-hero-slide';
@@ -1750,10 +1780,10 @@ function aplicarTalleresData(talleres) {
     slide.innerHTML = `
       <img src="${imgUrl}" alt="${taller.titulo || 'Taller'}" loading="lazy" onerror="this.onerror=null; this.src='${fallbackSVG}'">
       <div class="taller-hero-caption">
-        <span class="taller-hero-badge">Taller Virtual • ${idx + 1} de ${totalTalleresSlides}</span>
+        <span class="taller-hero-badge">Taller ${numeroOrden} de ${String(totalTalleresSlides).padStart(2, '0')}</span>
         <h2>${taller.titulo || 'Taller sin título'}</h2>
         ${taller.subtitulo ? `<p>${taller.subtitulo}</p>` : ''}
-        <span class="taller-hero-cta">Presiona para ver el programa completo ↓</span>
+        <span class="taller-hero-cta">Presiona para fijar este programa ↓</span>
       </div>
     `;
     track.appendChild(slide);
@@ -1765,12 +1795,21 @@ function aplicarTalleresData(talleres) {
       seleccionarTaller(idx, true, true);
     });
     dotsContainer.appendChild(dot);
+
+    if (indexBar) {
+      const idxBtn = document.createElement('button');
+      idxBtn.type = 'button';
+      idxBtn.className = `sala-ctrl-btn taller-index-btn ${idx === 0 ? 'active' : ''}`;
+      idxBtn.textContent = `${numeroOrden}. ${taller.titulo || 'Taller'}`;
+      idxBtn.onclick = () => seleccionarTaller(idx, true, true);
+      indexBar.appendChild(idxBtn);
+    }
   });
 
   let idxInicial = currentTallerIndex < listaTalleres.length ? currentTallerIndex : 0;
   let desdeEnlaceDirecto = false;
   if (pendingDeepLink.seccion === 'talleres' && pendingDeepLink.id) {
-    const foundIdx = listaTalleres.findIndex(t => String(t.id) === String(pendingDeepLink.id));
+    const foundIdx = listaTalleres.findIndex((t, i) => obtenerIdTaller(t, i) === String(pendingDeepLink.id));
     if (foundIdx >= 0) {
       idxInicial = foundIdx;
       desdeEnlaceDirecto = true;
@@ -1785,7 +1824,10 @@ function aplicarTalleresData(talleres) {
 async function loadTalleres() {
   if (!supabaseClient) return;
   try {
-    let { data: talleres, error } = await supabaseClient.from('talleres').select('*');
+    let { data: talleres, error } = await supabaseClient
+      .from('talleres')
+      .select('*')
+      .order('id', { ascending: true });
     if (error) throw error;
     if (!talleres || talleres.length === 0) return;
 
