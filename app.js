@@ -124,6 +124,7 @@ let studioSlideIdx = 0;
 let studioAutoTimer = null;
 let talleresAutoTimer = null;
 let totalTalleresSlides = 0;
+let talleresUsuarioSelecciono = false;
 let librosData = [];
 let autoresData = [];
 let talleresData = [];
@@ -213,7 +214,7 @@ function irASeccion(seccion) {
         const foundIdx = talleresData.findIndex(t => String(t.id) === String(pendingDeepLink.id));
         pendingDeepLink = { seccion: null, id: null };
         if (foundIdx >= 0) {
-          seleccionarTaller(foundIdx, true);
+          seleccionarTaller(foundIdx, true, true);
           return;
         }
       }
@@ -1628,7 +1629,7 @@ function obtenerUrlFotoTaller(taller) {
   return fallbackSVG;
 }
 
-function seleccionarTaller(index, hacerScroll = false) {
+function seleccionarTaller(index, hacerScroll = false, esAccionUsuario = false) {
   if (totalTalleresSlides === 0) return;
   currentTallerIndex = (index + totalTalleresSlides) % totalTalleresSlides;
 
@@ -1638,6 +1639,12 @@ function seleccionarTaller(index, hacerScroll = false) {
   document.querySelectorAll('#talleres-slider-dots .dot').forEach((dot, idx) => {
     dot.classList.toggle('active', idx === currentTallerIndex);
   });
+
+  if (esAccionUsuario) {
+    talleresUsuarioSelecciono = true;
+    clearInterval(talleresAutoTimer);
+    talleresAutoTimer = null;
+  }
 
   renderDetalleTaller(talleresData[currentTallerIndex]);
 
@@ -1649,18 +1656,19 @@ function seleccionarTaller(index, hacerScroll = false) {
 
 function iniciarAutoSlideTalleres() {
   if (talleresAutoTimer) clearInterval(talleresAutoTimer);
-  if (totalTalleresSlides <= 1) return;
+  if (totalTalleresSlides <= 1 || talleresUsuarioSelecciono) return;
 
   talleresAutoTimer = setInterval(() => {
-    seleccionarTaller(currentTallerIndex + 1, false);
+    seleccionarTaller(currentTallerIndex + 1, false, false);
   }, 5500);
 
   const showcase = document.getElementById('taller-auto-showcase');
   if (showcase) {
     showcase.onmouseenter = () => clearInterval(talleresAutoTimer);
     showcase.onmouseleave = () => {
+      if (talleresUsuarioSelecciono) return;
       clearInterval(talleresAutoTimer);
-      talleresAutoTimer = setInterval(() => seleccionarTaller(currentTallerIndex + 1, false), 5500);
+      talleresAutoTimer = setInterval(() => seleccionarTaller(currentTallerIndex + 1, false, false), 5500);
     };
   }
 }
@@ -1736,8 +1744,7 @@ function aplicarTalleresData(talleres) {
     const slide = document.createElement('div');
     slide.className = 'taller-hero-slide';
     slide.onclick = () => {
-      clearInterval(talleresAutoTimer);
-      seleccionarTaller(idx, true);
+      seleccionarTaller(idx, true, true);
     };
 
     slide.innerHTML = `
@@ -1755,19 +1762,22 @@ function aplicarTalleresData(talleres) {
     dot.className = `dot ${idx === 0 ? 'active' : ''}`;
     dot.addEventListener('click', (e) => {
       e.stopPropagation();
-      clearInterval(talleresAutoTimer);
-      seleccionarTaller(idx, true);
+      seleccionarTaller(idx, true, true);
     });
     dotsContainer.appendChild(dot);
   });
 
-  let idxInicial = 0;
+  let idxInicial = currentTallerIndex < listaTalleres.length ? currentTallerIndex : 0;
+  let desdeEnlaceDirecto = false;
   if (pendingDeepLink.seccion === 'talleres' && pendingDeepLink.id) {
     const foundIdx = listaTalleres.findIndex(t => String(t.id) === String(pendingDeepLink.id));
-    if (foundIdx >= 0) idxInicial = foundIdx;
+    if (foundIdx >= 0) {
+      idxInicial = foundIdx;
+      desdeEnlaceDirecto = true;
+    }
     pendingDeepLink = { seccion: null, id: null };
   }
-  seleccionarTaller(idxInicial, idxInicial > 0);
+  seleccionarTaller(idxInicial, desdeEnlaceDirecto, desdeEnlaceDirecto);
   iniciarAutoSlideTalleres();
   renderPortadaMagazine('talleres');
 }
