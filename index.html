@@ -5,26 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 
   <!-- METADATOS SEO, TIPO Y SOCIALES -->
-  <title>La Cartapecora.org — Archivo literario digital &amp; Depósito cultural regional</title>
+  <title>La Cartapecora.org — Archivo Literario Virtual y Estudio Editorial</title>
   <meta name="description" content="Plataforma digital de referencia en Tacna para la preservación, lectura en sala y edición de obras literarias, poesía y publicaciones académicas." />
   <meta name="page-type" content="service" />
   <meta name="site-kind" content="other" />
   <meta name="theme-color" content="#f4efe5" />
   <link rel="canonical" href="https://www.lacartapecora.org/" />
-  <link rel="icon" href="Logo_200_02.png" type="image/png" />
+  <link rel="icon" href="../Logo_200_02.png" type="image/png" />
 
-  <meta property="og:site_name" content="La Cartapecora.org" />
-  <meta property="og:locale" content="es_PE" />
-  <meta property="og:title" content="La Cartapecora.org — Archivo literario digital &amp; Depósito cultural regional" />
-  <meta property="og:description" content="Plataforma de libre acceso en Tacna para la preservación de obras, lectura en sala en PDF, adelantos editoriales y talleres." />
+  <meta property="og:title" content="La Cartapecora.org — Archivo Literario Virtual y Estudio Editorial" />
+  <meta property="og:description" content="Explora el archivo de poesía, la sala de lectura y los proyectos editoriales bajo nuestro sello." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://www.lacartapecora.org/" />
-  <meta property="og:image" content="https://www.lacartapecora.org/Logo_200_02.png" />
-  <meta property="og:image:alt" content="Emblema de La Cartapecora.org" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="La Cartapecora.org — Archivo literario digital &amp; Depósito cultural regional" />
-  <meta name="twitter:description" content="Archivo de libre acceso para la preservación de obras, lectura en sala en PDF y adelantos editoriales." />
-  <meta name="twitter:image" content="https://www.lacartapecora.org/Logo_200_02.png" />
 
   <!-- Prioridad de red: Supabase y Google Fonts -->
   <link rel="preconnect" href="https://xuiomosfnutsxrqjvszy.supabase.co" crossorigin />
@@ -60,7 +53,7 @@
       <div class="header-layout">
         <div class="brand-group">
           <button type="button" class="logo-container" onclick="irAInicio()" title="Volver al inicio" aria-label="Volver al inicio de La Cartapecora.org">
-            <img src="Logo_200_02.png" alt="Emblema de La Cartapecora" width="44" height="44" fetchpriority="high" loading="eager" onerror="this.style.display='none'" />
+            <img src="../Logo_200_02.png" alt="Emblema de La Cartapecora" width="44" height="44" fetchpriority="high" loading="eager" onerror="this.style.display='none'" />
           </button>
 
           <button type="button" class="brand-identity" onclick="irAInicio()">
@@ -84,6 +77,7 @@
             <li><button type="button" class="nav-link" id="btn-sala" onclick="irASeccion('sala')">Sala de lectura</button></li>
             <li><button type="button" class="nav-link" id="btn-autores" onclick="irASeccion('autores')">Autores</button></li>
             <li><button type="button" class="nav-link nav-preview-italic" id="btn-preview" onclick="irASeccion('preview')">Preview</button></li>
+            <li><a href="https://nm.lacartapecora.org" class="nav-link">Nota al Margen</a></li>
             <li><button type="button" class="nav-link" id="btn-talleres" onclick="irASeccion('talleres')">Talleres</button></li>
             <li><button type="button" class="nav-link" id="btn-edicion" onclick="irASeccion('edicion')">Edición</button></li>
             <li><button type="button" class="nav-link" id="btn-contacto" onclick="abrirContacto()">Contacto</button></li>
@@ -143,15 +137,51 @@
           </article>
         </section>
 
-        <!-- FRANJA 2: Selección del Archivo Abierto -->
-        <section aria-label="Selección del archivo abierto">
-          <div class="mag-section-bar">
-            <span class="mag-kicker">Archivo literario · Libre acceso</span>
-            <button type="button" class="mag-link-more" onclick="irASeccion('obras')">Ver catálogo completo →</button>
+        <!-- FRANJA 2: Selección del Archivo Abierto (Izq.) + Nota al Margen (Der.) -->
+        <section class="mag-archive-nm-split" aria-label="Archivo literario y suplemento Nota al Margen">
+          <!-- Columna izquierda: Libros del archivo abierto -->
+          <div class="mag-archive-col">
+            <div class="mag-section-bar">
+              <span class="mag-kicker">Archivo literario · Libre acceso</span>
+              <button type="button" class="mag-link-more" onclick="irASeccion('obras')">Ver catálogo completo →</button>
+            </div>
+            <div class="mag-books-viewport" id="mag-books-viewport">
+              <div class="mag-books-track" id="mag-books-row"></div>
+            </div>
           </div>
-          <div class="mag-books-viewport" id="mag-books-viewport">
-            <div class="mag-books-track" id="mag-books-row"></div>
-          </div>
+
+          <!-- Columna derecha: Suplemento Nota al Margen (datos en vivo desde nm.lacartapecora.org) -->
+          <aside class="mag-nm-col" aria-label="Nota al Margen · Suplemento de crítica y rescate">
+            <div class="mag-section-bar">
+              <span class="mag-kicker"><em>Nota al Margen</em> · Suplemento</span>
+              <a href="https://nm.lacartapecora.org" class="mag-link-more">Abrir suplemento →</a>
+            </div>
+
+            <article class="nm-portada-card" id="nm-portada-card">
+              <div class="nm-card-head">
+                <span class="nm-card-badge" id="nm-card-kicker">Rescate / Discurso · N.° 01</span>
+                <span class="nm-card-date" id="nm-card-date">Diciembre 2026</span>
+              </div>
+
+              <a href="https://nm.lacartapecora.org/columna/tipos-de-quien" id="nm-card-cover-link" class="nm-card-media">
+                <img id="nm-card-img" src="https://lacartapecora.org/nm-media/anne-carson-diploma.jpg" alt="Tipos de quién — Anne Carson" loading="lazy" />
+              </a>
+
+              <div class="nm-card-body">
+                <h3 class="nm-card-title">
+                  <a href="https://nm.lacartapecora.org/columna/tipos-de-quien" id="nm-card-title">Tipos de quién</a>
+                </h3>
+                <p class="nm-card-author" id="nm-card-author">Anne Carson · Trad. Andreu Jaume</p>
+                <p class="nm-card-excerpt" id="nm-card-excerpt">Discurso de aceptación del Premio Nobel de Literatura. The Nobel Foundation / Academia Sueca.</p>
+
+                <div class="nm-card-secundarias" id="nm-card-secundarias"></div>
+
+                <div class="nm-card-actions">
+                  <a href="https://nm.lacartapecora.org/columna/tipos-de-quien" id="nm-card-cta" class="btn btn-accent">Leer en Nota al Margen →</a>
+                </div>
+              </div>
+            </article>
+          </aside>
         </section>
 
         <!-- FRANJA 3: En sala de lectura (franja inferior independiente) -->
@@ -584,5 +614,53 @@
     }
   </script>
   <!-- End Cloudflare Web Analytics -->
+  <script>
+    (function cargarNotaAlMargen() {
+      fetch('https://nm.lacartapecora.org/api/portada')
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (data) {
+          if (!data || !data.destacada) return;
+          var d = data.destacada;
+          var url = 'https://nm.lacartapecora.org/columna/' + encodeURIComponent(d.slug);
+
+          var kicker = document.getElementById('nm-card-kicker');
+          var date = document.getElementById('nm-card-date');
+          var title = document.getElementById('nm-card-title');
+          var author = document.getElementById('nm-card-author');
+          var excerpt = document.getElementById('nm-card-excerpt');
+          var img = document.getElementById('nm-card-img');
+          var coverLink = document.getElementById('nm-card-cover-link');
+          var cta = document.getElementById('nm-card-cta');
+          var secBox = document.getElementById('nm-card-secundarias');
+
+          if (kicker) kicker.textContent = d.tipo_pieza + ' · N.° ' + d.numero_edicion;
+          if (date) date.textContent = d.fecha_texto || '';
+          if (title) {
+            title.textContent = d.titulo;
+            title.href = url;
+          }
+          if (author) {
+            author.textContent = d.autor_nombre + (d.traductor ? ' · Trad. ' + d.traductor : '');
+          }
+          if (excerpt) excerpt.textContent = d.extracto_og || '';
+          if (coverLink) coverLink.href = url;
+          if (cta) cta.href = url;
+          if (img && d.imagen_columna_url) {
+            img.src = d.imagen_columna_url;
+            img.alt = d.titulo;
+          }
+
+          if (secBox && Array.isArray(data.secundarias) && data.secundarias.length > 0) {
+            secBox.innerHTML = data.secundarias.slice(0, 2).map(function (s) {
+              return '<a class="nm-sec-item" href="https://nm.lacartapecora.org/columna/' + encodeURIComponent(s.slug) + '">' +
+                '<span class="nm-sec-tag">#' + s.numero_edicion + ' · ' + s.tipo_pieza + '</span>' +
+                '<strong>' + s.titulo + '</strong> — ' + s.autor_nombre +
+              '</a>';
+            }).join('');
+          }
+        })
+        .catch(function () {});
+    })();
+  </script>
 </body>
 </html>
