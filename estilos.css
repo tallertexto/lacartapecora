@@ -2932,6 +2932,184 @@ footer.site-footer {
 }
 
 /* ==========================================================================
+   FRANJA 2 DIVIDIDA: ARCHIVO LITERARIO (IZQ.) + NOTA AL MARGEN (DER.)
+   ========================================================================== */
+.mag-archive-nm-split {
+  display: grid;
+  grid-template-columns: minmax(0, 7.5fr) minmax(0, 4.5fr);
+  gap: var(--s-7);
+  align-items: start;
+}
+
+.mag-archive-col,
+.mag-nm-col {
+  min-width: 0;
+}
+
+/* Al compartir franja con NM, mostramos 3 portadas proporcionadas por página */
+.mag-archive-col .mag-books-page {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s-4);
+}
+
+.nm-portada-card {
+  background-color: var(--p-surface);
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.nm-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--rule);
+  background-color: var(--p-surface-deep);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.nm-card-badge {
+  color: var(--p-action);
+}
+
+.nm-card-date {
+  color: var(--p-muted);
+}
+
+.nm-card-media {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-bottom: 1px solid var(--rule);
+  background-color: var(--p-ink);
+}
+
+.nm-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  filter: grayscale(100%) contrast(1.12);
+  transition: transform var(--m-img) var(--ease);
+}
+
+.nm-portada-card:hover .nm-card-media img {
+  transform: scale(1.025);
+}
+
+.nm-card-body {
+  padding: 18px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.nm-card-title {
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: var(--display-tracking);
+  color: var(--p-ink);
+}
+
+.nm-card-title a {
+  text-decoration: none;
+}
+
+.nm-card-title a:hover {
+  color: var(--p-action);
+}
+
+.nm-card-author {
+  font-size: var(--t-small);
+  font-weight: 500;
+  color: var(--p-action);
+}
+
+.nm-card-excerpt {
+  font-size: 0.925rem;
+  line-height: 1.58;
+  color: var(--p-muted);
+}
+
+.nm-card-secundarias {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 6px;
+  padding-top: 12px;
+  border-top: 1px solid var(--rule);
+}
+
+.nm-card-secundarias:empty {
+  display: none;
+}
+
+.nm-sec-item {
+  display: block;
+  font-size: 0.84rem;
+  line-height: 1.38;
+  color: var(--p-ink);
+  text-decoration: none;
+}
+
+.nm-sec-item:hover strong {
+  color: var(--p-action);
+}
+
+.nm-sec-tag {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--p-muted);
+}
+
+.nm-card-actions {
+  margin-top: 8px;
+  width: 100%;
+}
+
+.nm-card-actions .btn {
+  width: 100%;
+}
+
+@media (max-width: 1080px) {
+  .mag-archive-nm-split {
+    grid-template-columns: 1fr;
+    gap: var(--s-7);
+  }
+
+  .mag-archive-col .mag-books-page {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 820px) {
+  .mag-archive-col .mag-books-page {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 340px) {
+  .mag-archive-col .mag-books-page {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
    RESPONSIVE BREAKPOINTS (1024, 820, 768, 390, 320)
    ========================================================================== */
 @media (max-width: 1080px) {
