@@ -514,7 +514,7 @@ function renderPortadaMagazine(bloque = 'all') {
           card.onclick = () => esPDFLegibleEnSala(libro) ? abrirEnSala(idLibro) : irASeccion('obras');
           card.innerHTML = `
             <div class="mag-book-thumb">
-              <img src="${obtenerUrlPortada(libro)}" alt="${libro.titulo || ''}" loading="lazy" onerror="this.onerror=null; this.src='${fallbackCover}'">
+              <img src="${obtenerUrlPortada(libro)}" alt="${libro.titulo || ''}" loading="lazy" onerror="this.onerror=null"; this.src='${fallbackCover}'>
             </div>
             <h4>${libro.titulo || 'Sin título'}</h4>
             <span>${libro.autor || ''}${libro.genero ? ' • ' + libro.genero : ''}</span>
@@ -558,7 +558,7 @@ function renderPortadaMagazine(bloque = 'all') {
         const row = document.createElement('div');
         row.className = 'mag-author-row';
         row.innerHTML = `
-          <img class="mag-author-pic" src="${obtenerUrlFotoAutor(autor)}" alt="${autor.nombre || ''}" loading="lazy" onerror="this.onerror=null; this.src='${fallbackAvatar}'">
+          <img class="mag-author-pic" src="${obtenerUrlFotoAutor(autor)}" alt="${autor.nombre || ''}" loading="lazy" onerror="this.onerror=null"; this.src='${fallbackAvatar}'>
           <div class="mag-author-text">
             <h4>${autor.nombre || ''}</h4>
             <p>${extracto}</p>
@@ -1341,7 +1341,7 @@ function renderGridObras(libros) {
     card.className = 'obra-card-item';
     card.innerHTML = `
       <div class="cover-wrapper">
-        <img src="${url_portada}" alt="Portada" loading="lazy" onerror="this.onerror=null; this.src='${fallbackSVG}'">
+        <img src="${url_portada}" alt="Portada" loading="lazy" onerror="this.onerror=null"; this.src='${fallbackSVG}'>
       </div>
       <div class="book-info">
         <h3 class="book-title">${titulo}</h3>
@@ -1404,7 +1404,7 @@ function renderGridAutores(autores) {
 
     card.innerHTML = `
       <div class="author-avatar-wrapper">
-        <img src="${urlFoto}" alt="Foto" loading="lazy" onerror="this.onerror=null; this.src='${fallbackSVG}'">
+        <img src="${urlFoto}" alt="Foto" loading="lazy" onerror="this.onerror=null"; this.src='${fallbackSVG}'>
       </div>
       <div class="book-info">
         <h3 class="book-title" style="font-size: 1.3rem; cursor: default;">${nombre}</h3>
@@ -1493,7 +1493,7 @@ function renderStudioContenido(filas) {
         <button class="btn" style="margin-top: 6px;" onclick="abrirContacto()">${s.boton_texto || 'Consultar'}</button>
       </div>
       <div class="studio-slide-visual">
-        <img src="${imgUrl}" alt="${s.titulo || 'Estudio Editorial'}" loading="lazy" onerror="this.onerror=null; this.src='${fallbackSlideSVG}'">
+        <img src="${imgUrl}" alt="${s.titulo || 'Estudio Editorial'}" loading="lazy" onerror="this.onerror=null"; this.src='${fallbackSlideSVG}'>
       </div>
     `;
     slidesTrack.appendChild(slideEl);
@@ -1513,7 +1513,7 @@ function renderStudioContenido(filas) {
     card.className = `studio-alt-card ${i % 2 === 1 ? 'reverse' : ''}`;
     card.innerHTML = `
       <div class="studio-alt-media">
-        <img src="${imgUrl}" alt="${b.titulo || ''}" loading="lazy" onerror="this.onerror=null; this.src='${fallbackBlockSVG}'">
+        <img src="${imgUrl}" alt="${b.titulo || ''}" loading="lazy" onerror="this.onerror=null"; this.src='${fallbackBlockSVG}'>
       </div>
       <div class="studio-alt-body">
         ${b.etiqueta ? `<span class="studio-kicker">${b.etiqueta}</span>` : ''}
@@ -1588,7 +1588,7 @@ function renderGridEdicion(proyectos) {
 
     card.innerHTML = `
       <div class="edicion-cover">
-        <img src="${urlPortada}" alt="Portada ${titulo}" loading="lazy" onerror="this.onerror=null; this.src='${fallbackSVG}'">
+        <img src="${urlPortada}" alt="Portada ${titulo}" loading="lazy" onerror="this.onerror=null"; this.src='${fallbackSVG}'>
       </div>
       <div class="edicion-details">
         <h3 class="book-title" style="font-size: 1.35rem;">${titulo}</h3>
@@ -1764,7 +1764,7 @@ function aplicarTalleresData(talleres) {
     };
 
     slide.innerHTML = `
-      <img src="${imgUrl}" alt="${taller.titulo || 'Taller'}" loading="lazy" onerror="this.onerror=null; this.src='${fallbackSVG}'">
+      <img src="${imgUrl}" alt="${taller.titulo || 'Taller'}" loading="lazy" onerror="this.onerror=null"; this.src='${fallbackSVG}'>
     `;
     track.appendChild(slide);
 
