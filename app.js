@@ -497,7 +497,7 @@ function renderPortadaMagazine(bloque = 'all') {
       if (magBooksTimer) clearInterval(magBooksTimer);
       magBooksPageIdx = 0;
 
-      const tamPagina = 4;
+      const tamPagina = 3;
       const paginasLibros = [];
       for (let i = 0; i < librosData.length; i += tamPagina) {
         paginasLibros.push(librosData.slice(i, i + tamPagina));
