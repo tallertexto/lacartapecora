@@ -956,7 +956,7 @@ header.site-header {
   width: 100%;
   flex-shrink: 0;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--s-5);
 }
 
@@ -3093,7 +3093,7 @@ footer.site-footer {
   }
 
   .mag-archive-col .mag-books-page {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
